@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { kalender, naamVanHaar } from "@/content/kalender";
 import { FloatingHearts } from "@/components/advent/FloatingHearts";
+import { OnzeReizen } from "@/components/advent/OnzeReizen";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -49,6 +50,7 @@ function Index() {
             );
           })}
         </div>
+        <OnzeReizen />
       </main>
     </div>
   );
