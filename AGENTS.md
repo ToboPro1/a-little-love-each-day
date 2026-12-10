@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Advent calendar
+- All day content lives in src/content/kalender.ts (typed by src/content/types.ts); templates in src/components/advent render it. Why: content and design stay separate, user edits content only.
+- Day URLs are /$dag (01–24, also 1–24); missing entries show a "nog even geduld" page.
