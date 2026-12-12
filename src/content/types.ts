@@ -50,4 +50,41 @@ export type Kraskaart = {
   verrassing: { emoji: string; titel: string; beschrijving: string };
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart;
+export type Liefdesrad = {
+  template: "liefdesrad";
+  titel: string;
+  intro: string;
+  prijzen: { emoji: string; naam: string; beschrijving: string }[];
+};
+export type Fotopuzzel = {
+  template: "fotopuzzel";
+  titel: string;
+  intro: string;
+  foto: string;
+  fotoBeschrijving: string;
+  boodschap: string;
+};
+export type Speurtocht = {
+  template: "speurtocht";
+  titel: string;
+  intro: string;
+  stappen: { raadsel: string; hint: string; code: string }[];
+  beloning: string;
+};
+export type Vluchtherinnering = {
+  template: "vluchtherinnering";
+  titel: string;
+  maand: string;
+  vertrek: string;
+  bestemming: string;
+  foto?: string;
+  verhaal: string[];
+};
+export type Fotoboek = {
+  template: "fotoboek";
+  titel: string;
+  ondertitel: string;
+  paginas: { titel: string; tekst: string; foto?: string; fotoBeschrijving: string }[];
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek;

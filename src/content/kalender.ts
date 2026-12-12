@@ -2,19 +2,21 @@ import type { DagInhoud } from "./types";
 
 /*
  * ✏️  HIER PAS JE DE INHOUD AAN
- * Elke dag (1 t/m 24) krijgt één template: "herinnering", "cadeau", "spel", "muziek", "brief" of "kraskaart".
+ * Templates: herinnering, cadeau, spel, muziek, brief, kraskaart,
+ * liefdesrad, fotopuzzel, speurtocht, vluchtherinnering en fotoboek.
  * Een dag die hier niet staat, toont een lieve "nog even geduld"-pagina.
  * De dag is bereikbaar via /01, /02 ... /24 (dat is de link voor de NFC-tag).
  */
 export const naamVanJou = "Tibo";
 export const naamVanHaar = "Lieverd";
+const fotoDagEen = "/__l5e/assets-v1/741035e0-669b-4c84-8726-edec2f1ad76a/memory.jpg";
 
 export const kalender: Partial<Record<number, DagInhoud>> = {
   1: {
     template: "herinnering",
     titel: "Onze eerste kerstmarkt",
     datum: "14 december 2024",
-    foto: "/__l5e/assets-v1/741035e0-669b-4c84-8726-edec2f1ad76a/memory.jpg",
+    foto: fotoDagEen,
     fotoBeschrijving: "Twee handen met warme chocolademelk tussen de kerstlichtjes",
     verhaal: [
       "Het was veel te koud, je neus was rood en je chocolademelk was na twee minuten al op.",
@@ -64,6 +66,59 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     boodschap: [
       "Elke keer als dit nummer voorbijkomt, denk ik aan die avond in de keuken waarop we gewoon begonnen te dansen.",
       "Zet het even aan, doe je ogen dicht, en dans met me mee, ook al ben ik er nu niet.",
+    ],
+  },
+  // Nieuwe voorbeelden: vervang de teksten, prijzen en speurtochtcodes door jullie eigen inhoud.
+  7: {
+    template: "liefdesrad",
+    titel: "Draai een beetje liefde",
+    intro: "Elke uitkomst is een klein gelukje voor jou.",
+    prijzen: [
+      { emoji: "💆", naam: "Massage", beschrijving: "Een ontspannende massage, met alle tijd voor jou." },
+      { emoji: "🍿", naam: "Filmavond", beschrijving: "Jouw lievelingsfilm, onze favoriete snacks en samen op de bank." },
+      { emoji: "🥐", naam: "Ontbijt", beschrijving: "Een ontbijt op bed. Jij mag lekker blijven liggen." },
+      { emoji: "🍰", naam: "Iets zoets", beschrijving: "Samen een taartje halen, gewoon omdat het kan." },
+      { emoji: "🫶", naam: "Knuffeltijd", beschrijving: "Een extra lange knuffel. Nergens anders hoeven zijn." },
+      { emoji: "🌙", naam: "Avondwandeling", beschrijving: "Hand in hand een ommetje maken, met warme chocolademelk achteraf." },
+    ],
+  },
+  8: {
+    template: "fotopuzzel",
+    titel: "Leg ons moment weer samen",
+    intro: "Tik op twee stukjes om ze te verwisselen. Maak de foto compleet!",
+    foto: fotoDagEen,
+    fotoBeschrijving: "De herinneringsfoto van dag 1",
+    boodschap: "Met jou vallen alle stukjes op hun plek. ♥",
+  },
+  9: {
+    template: "speurtocht",
+    titel: "Volg het spoor van de liefde",
+    intro: "Een kleine zoektocht in huis. Vind bij elke plek het briefje met de code. Dit zijn voorbeeldplekken: bank, keukenkast en bed.",
+    stappen: [
+      { raadsel: "Hier kruipen we dicht bij elkaar als de film begint. Zoek tussen de zachte kussens.", hint: "Neem een kijkje op de bank.", code: "KUSSEN" },
+      { raadsel: "Hier wacht iets waaruit je een warme slok kunt nemen.", hint: "Zoek bij de mokken in de keukenkast.", code: "MOK" },
+      { raadsel: "Hier eindigt onze dag, warm en dicht bij elkaar.", hint: "Kijk onder het dekentje op het bed.", code: "DEKEN" },
+    ],
+    beloning: "Gevonden! Je verdient een avond waarop ik je helemaal in de watten leg.",
+  },
+  10: {
+    template: "vluchtherinnering",
+    titel: "Terug naar de zon",
+    maand: "Januari",
+    vertrek: "Thuis",
+    bestemming: "Gran Canaria",
+    verhaal: ["Mijn favoriete herinnering van januari: samen naar Gran Canaria.", "Hier komt ons persoonlijke verhaal over die reis. Wat wil je van die dagen nooit vergeten?"],
+  },
+  11: {
+    template: "fotoboek",
+    titel: "Ons Parijs",
+    ondertitel: "Een klein boekje vol grote herinneringen",
+    // Voeg per pagina foto: "jouw-foto-url" toe. Zonder foto verschijnt een fotovakje.
+    paginas: [
+      { titel: "Bonjour, wij twee", tekst: "Hier komt het verhaal van onze aankomst in Parijs.", fotoBeschrijving: "Onze eerste foto in Parijs" },
+      { titel: "Verdwalen met jou", tekst: "Hier komt onze herinnering aan het samen rondwandelen.", fotoBeschrijving: "Samen in de straten van Parijs" },
+      { titel: "Een moment om te bewaren", tekst: "Hier komt ons favoriete moment van de trip.", fotoBeschrijving: "Onze favoriete Parijse herinnering" },
+      { titel: "À bientôt, Parijs", tekst: "Hier komt onze laatste foto en een lieve afsluiting.", fotoBeschrijving: "Een laatste blik op Parijs" },
     ],
   },
   6: {
