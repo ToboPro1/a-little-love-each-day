@@ -2,7 +2,7 @@ import type { DagInhoud } from "./types";
 
 /*
  * ✏️  HIER PAS JE DE INHOUD AAN
- * Elke dag (1 t/m 24) krijgt één template: "herinnering", "cadeau", "spel", "muziek" of "brief".
+ * Elke dag (1 t/m 24) krijgt één template: "herinnering", "cadeau", "spel", "muziek", "brief" of "kraskaart".
  * Een dag die hier niet staat, toont een lieve "nog even geduld"-pagina.
  * De dag is bereikbaar via /01, /02 ... /24 (dat is de link voor de NFC-tag).
  */
@@ -65,6 +65,16 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Elke keer als dit nummer voorbijkomt, denk ik aan die avond in de keuken waarop we gewoon begonnen te dansen.",
       "Zet het even aan, doe je ogen dicht, en dans met me mee, ook al ben ik er nu niet.",
     ],
+  },
+  6: {
+    template: "kraskaart",
+    titel: "Een beetje geluk, speciaal voor jou",
+    intro: "Wat zou er onder dit laagje liefde zitten?",
+    verrassing: {
+      emoji: "🍿",
+      titel: "Een filmavond met z’n twee",
+      beschrijving: "Jij kiest de film, ik zorg voor de snacks en een warm dekentje. Vanavond is helemaal van ons.",
+    },
   },
   5: {
     template: "brief",

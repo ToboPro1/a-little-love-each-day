@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const ICON = { herinnering: "📷", cadeau: "🎁", spel: "🧩", muziek: "🎵", brief: "💌" } as const;
+const ICON = { herinnering: "📷", cadeau: "🎁", spel: "🧩", muziek: "🎵", brief: "💌", kraskaart: "✨" } as const;
 
 function Index() {
   const dagen = Array.from({ length: 24 }, (_, i) => i + 1);

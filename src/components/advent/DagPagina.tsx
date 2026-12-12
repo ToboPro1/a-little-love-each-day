@@ -5,9 +5,10 @@ import { CadeauTemplate } from "./CadeauTemplate";
 import { SpelTemplate } from "./SpelTemplate";
 import { MuziekTemplate } from "./MuziekTemplate";
 import { BriefTemplate } from "./BriefTemplate";
+import { KraskaartTemplate } from "./KraskaartTemplate";
 
 const LABELS: Record<DagInhoud["template"], string> = {
-  herinnering: "Herinnering", cadeau: "Cadeau", spel: "Spelletje", muziek: "Muziek", brief: "Brief",
+  herinnering: "Herinnering", cadeau: "Cadeau", spel: "Spelletje", muziek: "Muziek", brief: "Brief", kraskaart: "Kraskaart",
 };
 
 export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | undefined }) {
@@ -29,6 +30,7 @@ export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | un
       {inhoud.template === "spel" && <SpelTemplate inhoud={inhoud} />}
       {inhoud.template === "muziek" && <MuziekTemplate inhoud={inhoud} />}
       {inhoud.template === "brief" && <BriefTemplate inhoud={inhoud} />}
+      {inhoud.template === "kraskaart" && <KraskaartTemplate inhoud={inhoud} />}
     </DayShell>
   );
 }

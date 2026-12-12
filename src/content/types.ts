@@ -43,4 +43,11 @@ export type Brief = {
   afzender: string;
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief;
+export type Kraskaart = {
+  template: "kraskaart";
+  titel: string;
+  intro: string;
+  verrassing: { emoji: string; titel: string; beschrijving: string };
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart;

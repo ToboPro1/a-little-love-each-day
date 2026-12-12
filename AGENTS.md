@@ -33,3 +33,4 @@ use the editor.
 - All day content lives in src/content/kalender.ts (typed by src/content/types.ts); templates in src/components/advent render it. Why: content and design stay separate, user edits content only.
 - Day URLs are /$dag (01–24, also 1–24); missing entries show a "nog even geduld" page.
 - Travel destinations live in src/content/reizen.ts; maps use Google Maps JS (managed connector browser key), stable centrum constants outside components to avoid map re-init.
+- Scratchcards use a pointer-enabled canvas overlay with design-token colors and an accessible reveal button; reveal progress is measured from erased pixels so repeat strokes cannot inflate progress.
