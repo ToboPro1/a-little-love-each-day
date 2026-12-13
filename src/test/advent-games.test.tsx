@@ -1,13 +1,29 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { codeMatches, puzzleSolved, START_PUZZLE, swapPieces, wheelRotation } from "@/components/advent/game-logic";
 import { kalender } from "@/content/kalender";
 import { SpeurtochtTemplate } from "@/components/advent/SpeurtochtTemplate";
 import { FotoboekTemplate } from "@/components/advent/FotoboekTemplate";
+import { LiefdesradTemplate } from "@/components/advent/LiefdesradTemplate";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("Interactive calendar rules", () => {
+  it("always awards the configured gift on repeated spins, including a non-first gift", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    const inhoud = kalender[7];
+    if (inhoud?.template !== "liefdesrad") throw Error("Missing wheel");
+    expect(inhoud.prijzen.some(p => p.naam === inhoud.vastCadeau)).toBe(true);
+    render(<LiefdesradTemplate inhoud={{ ...inhoud, vastCadeau: "Filmavond" }} />);
+    for (let spin = 0; spin < 4; spin++) {
+      fireEvent.click(screen.getByRole("button", { name: spin === 0 ? "Draai het liefdesrad" : "Draai nog eens" }));
+      expect(screen.getByRole("button", { name: "Het rad draait…" })).toBeDisabled();
+      act(() => { vi.advanceTimersByTime(2700); });
+      expect(screen.getByRole("status")).toHaveTextContent("Filmavond");
+      expect(screen.getByRole("status")).not.toHaveTextContent("Massage");
+    }
+  });
   it("aligns every selected prize with the top pointer, even on a repeat spin", () => {
     for (let count = 1; count <= 8; count++) {
       for (let index = 0; index < count; index++) {

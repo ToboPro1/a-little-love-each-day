@@ -19,7 +19,7 @@ export function LiefdesradTemplate({ inhoud }: { inhoud: Liefdesrad }) {
   const gradient = inhoud.prijzen.map((_, i) => `${colors[i % colors.length]} ${i * 360 / count}deg ${(i + 1) * 360 / count}deg`).join(", ");
   function spin() {
     if (spinning) return;
-    const index = Math.floor(Math.random() * count);
+    const index = Math.max(0, inhoud.prijzen.findIndex(p => p.naam === inhoud.vastCadeau));
     setWinner(null);
     setSpinning(true);
     setRotation(wheelRotation(rotation, index, count));

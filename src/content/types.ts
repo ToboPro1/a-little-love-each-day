@@ -54,6 +54,8 @@ export type Liefdesrad = {
   template: "liefdesrad";
   titel: string;
   intro: string;
+  /** Naam van het cadeau waarop het rad altijd eindigt. */
+  vastCadeau: string;
   prijzen: { emoji: string; naam: string; beschrijving: string }[];
 };
 export type Fotopuzzel = {
