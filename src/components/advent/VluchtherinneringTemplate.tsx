@@ -25,7 +25,7 @@ export function VluchtherinneringTemplate({ inhoud }: { inhoud: Vluchtherinnerin
           <text x="45" y="90" textAnchor="middle" fontSize="12" fill="currentColor">Vertrek</text><text x="258" y="199" textAnchor="middle" fontSize="12" fill="currentColor">♥ Aankomst</text>
         </svg>
       </div>
-      <div className="border-t border-dashed border-primary-glow px-5 py-4"><p role="status" className="mb-3 text-sm text-muted-foreground">{phase === "ready" ? "Twee plaatsen. Eén mooie herinnering." : phase === "flying" ? `Onderweg naar ${inhoud.bestemming}…` : `Gel and in ${inhoud.bestemming} ♥`.replace("Gel and", "Geland")}</p>
+      <div className="border-t border-dashed border-primary-glow px-5 py-4"><p role="status" className="mb-3 text-sm text-muted-foreground">{phase === "ready" ? "Twee plaatsen. Eén mooie herinnering." : phase === "flying" ? `Onderweg naar ${inhoud.bestemming}…` : `Geland in ${inhoud.bestemming} ♥`}</p>
         {phase === "ready" ? <Button className="rounded-full" onClick={depart}><Plane aria-hidden />Vlieg naar onze herinnering</Button> : phase === "flying" ? <Button variant="ghost" onClick={() => { if (timer.current) clearTimeout(timer.current); setPhase("landed"); }}>Land meteen</Button> : <Button variant="ghost" onClick={() => setPhase("ready")}>Vlieg nog eens</Button>}
       </div>
     </section>

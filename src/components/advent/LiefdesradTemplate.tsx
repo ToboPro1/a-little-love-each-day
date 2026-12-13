@@ -33,7 +33,7 @@ export function LiefdesradTemplate({ inhoud }: { inhoud: Liefdesrad }) {
       <div aria-hidden className="relative aspect-square rounded-full border-8 border-paper shadow-soft transition-transform duration-[2600ms] ease-[cubic-bezier(.15,.7,.15,1)] motion-reduce:transition-none" style={{ transform: `rotate(${rotation}deg)`, background: `conic-gradient(from ${-180 / count}deg, ${gradient})` }}>
         {inhoud.prijzen.map((p, i) => {
           const angle = i * Math.PI * 2 / count;
-          return <div key={i} className="absolute flex w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-secondary-foreground" style={{ left: `${50 + 32 * Math.sin(angle)}%`, top: `${50 - 32 * Math.cos(angle)}%`, transform: `translate(-50%, -50%) rotate(${-rotation}deg)`, transition: "transform 2600ms cubic-bezier(.15,.7,.15,1)" }}>
+          return <div key={i} className="absolute flex w-20 flex-col items-center text-secondary-foreground" style={{ left: `${50 + 32 * Math.sin(angle)}%`, top: `${50 - 32 * Math.cos(angle)}%`, transform: `translate(-50%, -50%) rotate(${-rotation}deg)`, transition: "transform 2600ms cubic-bezier(.15,.7,.15,1)" }}>
             <span className="text-3xl">{p.emoji}</span><span className="mt-1 max-w-20 text-[10px] font-bold leading-tight">{p.naam}</span>
           </div>;
         })}
