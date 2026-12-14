@@ -73,7 +73,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     template: "liefdesrad",
     titel: "Draai een beetje liefde",
     intro: "Elke uitkomst is een klein gelukje voor jou.",
-    vastCadeau: "Massage", // Gebruik exact de naam van een cadeau hieronder.
+    vastCadeau: "Ontbijt", // Gebruik exact de naam van een cadeau hieronder.
     prijzen: [
       { emoji: "💆", naam: "Massage", beschrijving: "Een ontspannende massage, met alle tijd voor jou." },
       { emoji: "🍿", naam: "Filmavond", beschrijving: "Jouw lievelingsfilm, onze favoriete snacks en samen op de bank." },

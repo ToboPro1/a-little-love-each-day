@@ -15,12 +15,13 @@ describe("Interactive calendar rules", () => {
     const inhoud = kalender[7];
     if (inhoud?.template !== "liefdesrad") throw Error("Missing wheel");
     expect(inhoud.prijzen.some(p => p.naam === inhoud.vastCadeau)).toBe(true);
-    render(<LiefdesradTemplate inhoud={{ ...inhoud, vastCadeau: "Filmavond" }} />);
+    expect(inhoud.vastCadeau).toBe("Ontbijt");
+    render(<LiefdesradTemplate inhoud={inhoud} />);
     for (let spin = 0; spin < 4; spin++) {
       fireEvent.click(screen.getByRole("button", { name: spin === 0 ? "Draai het liefdesrad" : "Draai nog eens" }));
       expect(screen.getByRole("button", { name: "Het rad draait…" })).toBeDisabled();
       act(() => { vi.advanceTimersByTime(2700); });
-      expect(screen.getByRole("status")).toHaveTextContent("Filmavond");
+      expect(screen.getByRole("status")).toHaveTextContent("Ontbijt");
       expect(screen.getByRole("status")).not.toHaveTextContent("Massage");
     }
   });
