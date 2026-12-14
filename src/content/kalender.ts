@@ -3,7 +3,7 @@ import type { DagInhoud } from "./types";
 /*
  * ✏️  HIER PAS JE DE INHOUD AAN
  * Templates: herinnering, cadeau, spel, muziek, brief, kraskaart,
- * liefdesrad, fotopuzzel, speurtocht, vluchtherinnering en fotoboek.
+ * liefdesrad, fotopuzzel, speurtocht, vluchtherinnering, fotoboek en adoptie.
  * Een dag die hier niet staat, toont een lieve "nog even geduld"-pagina.
  * De dag is bereikbaar via /01, /02 ... /24 (dat is de link voor de NFC-tag).
  */
@@ -121,6 +121,25 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       { titel: "Een moment om te bewaren", tekst: "Hier komt ons favoriete moment van de trip.", fotoBeschrijving: "Onze favoriete Parijse herinnering" },
       { titel: "À bientôt, Parijs", tekst: "Hier komt onze laatste foto en een lieve afsluiting.", fotoBeschrijving: "Een laatste blik op Parijs" },
     ],
+  },
+  12: {
+    template: "adoptie",
+    titel: "Een koninklijke aankondiging",
+    intro: `Het hof verzoekt ${naamVanHaar} deze verzegelde akte met de grootste plechtigheid te openen.`,
+    foto: "/__l5e/assets-v1/367636a3-d9b7-4a22-b2f0-b18f12feac8a/keizertamarin-portret.jpg",
+    fotoBeschrijving: "Een keizertamarin met een lange witte snor, een gouden kroon en een koninklijke mantel",
+    diersoort: "Keizertamarin",
+    vorstelijkeTitel: "Zijne Snorheid",
+    adoptant: naamVanHaar,
+    getuige: naamVanJou,
+    datum: "12 december",
+    verklaring: `Bij deze wordt plechtig verklaard dat ${naamVanHaar} vanaf vandaag de trotse adoptieouder is van een keizertamarin. Een klein aapje met een grote snor en een onmiskenbaar koninklijke uitstraling.`,
+    beloftes: [
+      "Ik zal zijn indrukwekkende snor altijd met de nodige eerbied begroeten.",
+      "Ik beloof ons geadopteerde aapje een warm plekje in mijn hart te geven.",
+      "Ik zal dit bijzondere cadeau koesteren als een symbool van onze liefde.",
+    ],
+    afsluiting: "Gezegeld met liefde, goedgekeurd door Zijne Snorheid.",
   },
   6: {
     template: "kraskaart",

@@ -38,3 +38,4 @@ use the editor.
 - New photo templates use FotoVak for optional real images or explicit photo slots; the puzzle and day-one memory share one content photo constant to avoid diverging URLs.
 - Flight and wheel animations start only on user action and respect reduced motion; photo books use manual paging and swipe with bounded indices.
 - Love wheels select the gift named by vastCadeau in day content (falling back to the first gift if unmatched), never randomly; rotation targets that same gift so the pointer and reward agree.
+- Adoption ceremonies keep names, portrait, vows and declaration in day content; opening the seal and accepting the adoption are sequential user-controlled states.

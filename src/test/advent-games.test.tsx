@@ -5,6 +5,7 @@ import { kalender } from "@/content/kalender";
 import { SpeurtochtTemplate } from "@/components/advent/SpeurtochtTemplate";
 import { FotoboekTemplate } from "@/components/advent/FotoboekTemplate";
 import { LiefdesradTemplate } from "@/components/advent/LiefdesradTemplate";
+import { AdoptieTemplate } from "@/components/advent/AdoptieTemplate";
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
@@ -67,6 +68,17 @@ describe("Interactive calendar rules", () => {
       fireEvent.click(screen.getByRole("button", { name: "Controleer de code" }));
     }
     expect(screen.getByText(inhoud.beloning)).toBeInTheDocument();
+  });
+  it("opens the adoption deed before allowing a ceremonial acceptance", () => {
+    const inhoud = kalender[12];
+    if (inhoud?.template !== "adoptie") throw Error("Missing adoption ceremony");
+    render(<AdoptieTemplate inhoud={inhoud} />);
+    expect(screen.queryByText("Officiële adoptieakte")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Verbreek het zegel en open de adoptieakte" }));
+    expect(screen.getByText("Officiële adoptieakte")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ik aanvaard deze adoptie plechtig" }));
+    expect(screen.getByRole("status")).toHaveTextContent("De ceremonie is voltrokken");
+    expect(screen.getByRole("status")).toHaveTextContent(inhoud.adoptant);
   });
   it("bounds photo-book navigation and resets on closing", () => {
     const inhoud = kalender[11];

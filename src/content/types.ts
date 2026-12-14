@@ -89,4 +89,20 @@ export type Fotoboek = {
   paginas: { titel: string; tekst: string; foto?: string; fotoBeschrijving: string }[];
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek;
+export type Adoptie = {
+  template: "adoptie";
+  titel: string;
+  intro: string;
+  foto: string;
+  fotoBeschrijving: string;
+  diersoort: string;
+  vorstelijkeTitel: string;
+  adoptant: string;
+  getuige: string;
+  datum: string;
+  verklaring: string;
+  beloftes: string[];
+  afsluiting: string;
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie;
