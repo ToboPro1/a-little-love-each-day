@@ -105,4 +105,12 @@ export type Adoptie = {
   afsluiting: string;
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie;
+export type Memoryspel = {
+  template: "memoryspel";
+  titel: string;
+  intro: string;
+  paren: { emoji: string; naam: string }[];
+  beloning: string;
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel;

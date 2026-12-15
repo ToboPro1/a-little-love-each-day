@@ -3,7 +3,7 @@ import type { DagInhoud } from "./types";
 /*
  * ✏️  HIER PAS JE DE INHOUD AAN
  * Templates: herinnering, cadeau, spel, muziek, brief, kraskaart,
- * liefdesrad, fotopuzzel, speurtocht, vluchtherinnering, fotoboek en adoptie.
+ * liefdesrad, fotopuzzel, speurtocht, vluchtherinnering, fotoboek, adoptie en memoryspel.
  * Een dag die hier niet staat, toont een lieve "nog even geduld"-pagina.
  * De dag is bereikbaar via /01, /02 ... /24 (dat is de link voor de NFC-tag).
  */
@@ -140,6 +140,21 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Ik zal dit bijzondere cadeau koesteren als een symbool van onze liefde.",
     ],
     afsluiting: "Gezegeld met liefde, goedgekeurd door Zijne Snorheid.",
+  },
+  13: {
+    template: "memoryspel",
+    titel: "Twee kaartjes, één herinnering",
+    intro: "Sommige dingen horen gewoon bij elkaar. Draai telkens twee kaartjes om en vind alle paren.",
+    // Voorbeeldkaartjes: pas de emoji en naam per paar hier aan.
+    paren: [
+      { emoji: "☕", naam: "Warme chocolademelk" },
+      { emoji: "✈️", naam: "Gran Canaria" },
+      { emoji: "🗼", naam: "Ons Parijs" },
+      { emoji: "🍿", naam: "Filmavond" },
+      { emoji: "🥐", naam: "Ontbijt samen" },
+      { emoji: "🐒", naam: "Onze keizertamarin" },
+    ],
+    beloning: "Alle paren gevonden! Mijn favoriete paar blijven wij twee. Tijd voor een extra lange knuffel. ♥",
   },
   6: {
     template: "kraskaart",
