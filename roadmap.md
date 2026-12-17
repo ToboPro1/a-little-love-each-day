@@ -1,4 +1,6 @@
 # Huidige taken
+- [x] Herstelde koptelefoon als cadeau-onthulling toevoegen op dag 16.
+- [x] De onthulling op mobiel en desktop controleren.
 - [x] Kidibul aardbei-appel en Reese’s Cups als herbruikbare cadeaupagina’s toevoegen op dag 14 en 15.
 - [x] Beide cadeau-onthullingen op mobiel en desktop controleren.
 - [x] Memoryspel met aanpasbare voorbeeldparen toevoegen op dag 13.
