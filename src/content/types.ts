@@ -113,4 +113,39 @@ export type Memoryspel = {
   beloning: string;
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel;
+export type KiesDeur = {
+  template: "deuren";
+  titel: string;
+  intro: string;
+  /** Index van de deur met het echte cadeau (0, 1 of 2). */
+  juisteDeur: number;
+  deuren: { emoji: string; titel: string; beschrijving: string }[];
+};
+
+export type Doolhof = {
+  template: "doolhof";
+  titel: string;
+  intro: string;
+  /** Rijen van het doolhof: # = muur, . = pad, S = start, E = einde. */
+  raster: string[];
+  winnaar: string;
+};
+
+export type BoterKaasEnEieren = {
+  template: "boterkaaseneieren";
+  titel: string;
+  intro: string;
+  jouWint: string;
+  tiboWint: string;
+  gelijk: string;
+};
+
+export type JijOfIk = {
+  template: "jijofik";
+  titel: string;
+  intro: string;
+  stellingen: string[];
+  afsluiting: string;
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk;

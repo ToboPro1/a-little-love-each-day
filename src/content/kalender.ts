@@ -197,6 +197,55 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       beschrijving: "Een eigen adventskalender vol Peelerz-snoepjes, speciaal voor jou. Zo wacht er naast onze kalender nóg een extra zoete verrassing op je.",
     },
   },
+  // Nieuwe spelletjes: vervang de teksten, deuren en stellingen door jullie eigen inhoud.
+  18: {
+    template: "deuren",
+    titel: "Drie deuren, één geluk",
+    intro: "Kies een deur en kijk wat erachter schuilt. Je mag zo vaak proberen als je wilt.",
+    juisteDeur: 1, // Gebruik 0, 1 of 2: dit is de deur met het cadeautje.
+    deuren: [
+      { emoji: "🧦", titel: "Warme sokken", beschrijving: "Zacht, warm en een beetje grappig. Perfect voor op de bank." },
+      { emoji: "🍫", titel: "Jouw favoriete chocolade", beschrijving: "Een reep die je vandaag nog mag opeten. Zonder schuldgevoel." },
+      { emoji: "🎬", titel: "Een filmavond naar keuze", beschrijving: "Jij kiest de film, ik regel de dekens en de snacks." },
+    ],
+  },
+  19: {
+    template: "doolhof",
+    titel: "Volg je hart naar mij",
+    intro: "Help het hartje door het doolhof. Tik op de pijltjes of gebruik de pijltjestoetsen.",
+    // # = muur, . = pad, S = start, E = einde.
+    raster: [
+      "S.#....",
+      ".#.###.",
+      ".#...#.",
+      ".####.#",
+      ".....#.",
+      "####.##",
+      "......E",
+    ],
+    winnaar: "Gevonden! Bij mij is het warm. Kom hier, ik heb een knuffel voor je.",
+  },
+  20: {
+    template: "boterkaaseneieren",
+    titel: "Boter-kaas-en-eieren tegen mij",
+    intro: "Jij speelt ♥, ik speel ✦. Winnaar kiest vanavond de film.",
+    jouWint: "Jij wint! Vanavond kies jij de film. Gefeliciteerd, slimmerik.",
+    tiboWint: "Ik win nipt… maar jij mag de film kiezen. Om het eerlijk te houden.",
+    gelijk: "Gelijkspel. Dan kiezen we samen, en dat is eigenlijk het beste resultaat.",
+  },
+  21: {
+    template: "jijofik",
+    titel: "Jij of ik?",
+    intro: "Eerlijk zijn is de halve pret. Tik bij elke stelling op wie het meest is.",
+    stellingen: [
+      "Wie slaapt er het lekkerst uit?",
+      "Wie maakt de beste pannenkoeken?",
+      "Wie begint de langste discussie over een film?",
+      "Wie kijkt het verst vooruit?",
+      "Wie houdt het meest van ons?",
+    ],
+    afsluiting: "Hoe het ook zit: samen zijn we het beste team.",
+  },
   6: {
     template: "kraskaart",
     titel: "Een beetje geluk, speciaal voor jou",

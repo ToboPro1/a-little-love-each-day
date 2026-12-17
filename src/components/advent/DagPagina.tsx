@@ -13,10 +13,15 @@ import { VluchtherinneringTemplate } from "./VluchtherinneringTemplate";
 import { FotoboekTemplate } from "./FotoboekTemplate";
 import { AdoptieTemplate } from "./AdoptieTemplate";
 import { MemoryspelTemplate } from "./MemoryspelTemplate";
+import { KiesDeurTemplate } from "./KiesDeurTemplate";
+import { DoolhofTemplate } from "./DoolhofTemplate";
+import { BoterKaasEnEierenTemplate } from "./BoterKaasEnEierenTemplate";
+import { JijOfIkTemplate } from "./JijOfIkTemplate";
 
 const LABELS: Record<DagInhoud["template"], string> = {
   herinnering: "Herinnering", cadeau: "Cadeau", spel: "Spelletje", muziek: "Muziek", brief: "Brief", kraskaart: "Kraskaart",
   liefdesrad: "Liefdesrad", fotopuzzel: "Fotopuzzel", speurtocht: "Speurtocht", vluchtherinnering: "Reisherinnering", fotoboek: "Fotoboek", adoptie: "Adoptie", memoryspel: "Memoryspel",
+  deuren: "Kies een deur", doolhof: "Doolhof", boterkaaseneieren: "Boter-kaas-en-eieren", jijofik: "Jij of ik",
 };
 
 export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | undefined }) {
@@ -46,6 +51,10 @@ export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | un
       {inhoud.template === "fotoboek" && <FotoboekTemplate inhoud={inhoud} />}
       {inhoud.template === "adoptie" && <AdoptieTemplate inhoud={inhoud} />}
       {inhoud.template === "memoryspel" && <MemoryspelTemplate inhoud={inhoud} />}
+      {inhoud.template === "deuren" && <KiesDeurTemplate inhoud={inhoud} />}
+      {inhoud.template === "doolhof" && <DoolhofTemplate inhoud={inhoud} />}
+      {inhoud.template === "boterkaaseneieren" && <BoterKaasEnEierenTemplate inhoud={inhoud} />}
+      {inhoud.template === "jijofik" && <JijOfIkTemplate inhoud={inhoud} />}
     </DayShell>
   );
 }
