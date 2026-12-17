@@ -187,6 +187,16 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       beschrijving: "Na al die tijd wachten is hij eindelijk weer helemaal in orde. Zet je favoriete muziek maar klaar: vanaf nu klinkt alles weer zoals het hoort.",
     },
   },
+  17: {
+    template: "cadeau",
+    titel: "Nóg meer snoepplezier",
+    intro: "Tik op het cadeau voor een zoete verrassing die je dag na dag mag ontdekken.",
+    cadeau: {
+      emoji: "🍬",
+      naam: "Een Peelerz-adventskalender",
+      beschrijving: "Een eigen adventskalender vol Peelerz-snoepjes, speciaal voor jou. Zo wacht er naast onze kalender nóg een extra zoete verrassing op je.",
+    },
+  },
   6: {
     template: "kraskaart",
     titel: "Een beetje geluk, speciaal voor jou",

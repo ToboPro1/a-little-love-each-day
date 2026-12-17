@@ -1,4 +1,6 @@
 # Huidige taken
+- [x] Peelerz-adventskalender als cadeau-onthulling toevoegen op dag 17.
+- [x] De onthulling op mobiel en desktop controleren.
 - [x] Herstelde koptelefoon als cadeau-onthulling toevoegen op dag 16.
 - [x] De onthulling op mobiel en desktop controleren.
 - [x] Kidibul aardbei-appel en Reese’s Cups als herbruikbare cadeaupagina’s toevoegen op dag 14 en 15.
