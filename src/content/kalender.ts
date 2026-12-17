@@ -156,6 +156,27 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     ],
     beloning: "Alle paren gevonden! Mijn favoriete paar blijven wij twee. Tijd voor een extra lange knuffel. ♥",
   },
+  // Deze cadeaus kun je vaker terug laten komen: kopieer een blok naar een andere vrije dag.
+  14: {
+    template: "cadeau",
+    titel: "Een bruisend blikje liefde",
+    intro: "Tik op het cadeau en ontdek jouw verfrissende verrassing.",
+    cadeau: {
+      emoji: "🧃",
+      naam: "Kidibul aardbei-appel",
+      beschrijving: "Een koud blikje Kidibul aardbei-appel, speciaal voor jou. Proost op ons!",
+    },
+  },
+  15: {
+    template: "cadeau",
+    titel: "Een zoete verrassing",
+    intro: "Tik op het cadeau voor een klein moment van pure gelukzaligheid.",
+    cadeau: {
+      emoji: "🍫",
+      naam: "Reese’s Cups",
+      beschrijving: "Jouw favoriete combinatie van chocolade en pindakaas. Lekker voor jezelf… maar delen mag als je heel lief kijkt.",
+    },
+  },
   6: {
     template: "kraskaart",
     titel: "Een beetje geluk, speciaal voor jou",

@@ -1,4 +1,6 @@
 # Huidige taken
+- [x] Kidibul aardbei-appel en Reese’s Cups als herbruikbare cadeaupagina’s toevoegen op dag 14 en 15.
+- [x] Beide cadeau-onthullingen op mobiel en desktop controleren.
 - [x] Memoryspel met aanpasbare voorbeeldparen toevoegen op dag 13.
 - [x] Paren, verkeerde keuzes, herstart en voltooiing testen op mobiel en desktop.
 - [x] Dag 12 als plechtige keizertamarin-adoptieceremonie ontwerpen en toevoegen.
