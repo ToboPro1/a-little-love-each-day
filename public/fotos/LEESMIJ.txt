@@ -1,0 +1,13 @@
+FOTO'S TOEVOEGEN
+================
+1. Ga op GitHub naar deze map (public/fotos) en kies  Add file -> Upload files.
+2. Gebruik exact deze bestandsnamen (.jpg):
+     dag-01.jpg   Jubileum Vivanda
+     dag-19.jpg   Halloween Star Wars (fotopuzzel, liefst vierkant)
+     dag-21.jpg   Theater
+     dag-23.jpg   Winterland Hasselt
+   De bestanden die hier nu staan zijn tijdelijke plaatshouders. Upload je foto met dezelfde
+   naam om ze te vervangen.
+3. Voor andere dagen (Gran Canaria, Parijs): zet een foto in deze map, bv. dag-09-1.jpg, en haal
+   in src/content/kalender.ts de // weg voor die foto-regel.
+Tip: verklein grote foto's eerst tot ongeveer 1500 px breed, zodat de pagina snel laadt via 4G.
