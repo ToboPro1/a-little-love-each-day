@@ -28,7 +28,7 @@ import type { DagInhoud } from "./types";
  * 13 Mechelen              speurtocht
  */
 export const naamVanJou = "Tibo";
-export const naamVanHaar = "Lieverd";
+export const naamVanHaar = "Romy";
 
 const foto = (naam: string) => `/fotos/${naam}.jpg`;
 
@@ -36,33 +36,34 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 1 · Ons jubileum bij Vivanda ─────────────
   1: {
     template: "herinnering",
-    titel: "✏️ Titel, bv. Drie jaar samen",
-    datum: "✏️ Datum, bv. 12 oktober 2026",
+    titel: "Drie jaar samen etentje",
+    datum: "9 januari 2026",
     foto: foto("dag-01"),
     fotoBeschrijving: "✏️ Korte beschrijving van de foto",
     verhaal: [
-      "✏️ Eerste alinea van jullie verhaal bij Vivanda.",
-      "✏️ Tweede alinea. Voeg gerust meer alinea's toe of haal er één weg.",
+      "We zijn dit jaar een paar keer bij Vivanda gaan eten en ik vond het altijd heel leuk 😁",
+      "Deze foto was toen we drie jaar samen waren 🥰",
+      "Hopelijk gaan we er binnenkort nog eens eten!",
     ],
   },
 
   // ───────────── Dag 2 · Kidibul ─────────────
   2: {
     template: "cadeau",
-    titel: "Een bruisend blikje liefde",
-    intro: "Tik op het cadeau en ontdek jouw verfrissende verrassing.",
+    titel: "Rarara, wat zit er in het cadeautje?",
+    intro: "Klik op het cadeautje om het open te maken!",
     cadeau: {
       emoji: "🧃",
-      naam: "Kidibul appel-aardbei",
-      beschrijving: "Een koud blikje Kidibul appel-aardbei, speciaal voor jou. Proost op ons!",
+      naam: "Een blikje Kidibul appel-aardbei",
+      beschrijving: "Misschien niet de lekkerste smaak, maar geniet ervan 😉",
     },
   },
 
   // ───────────── Dag 3 · Gran Canaria ─────────────
   3: {
     template: "vluchtherinnering",
-    titel: "Terug naar de zon",
-    maand: "✏️ Maand van de reis",
+    titel: "Gran Canaria tripje",
+    maand: "Januari",
     vertrek: "Thuis",
     bestemming: "Gran Canaria",
     // foto: foto("dag-03"),   // ← haal de // weg als je een foto in public/fotos/ hebt gezet
@@ -75,50 +76,52 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 4 · Reese's ─────────────
   4: {
     template: "kraskaart",
-    titel: "Een beetje geluk, speciaal voor jou",
-    intro: "Wat zou er onder dit laagje liefde zitten?",
+    titel: "Ooohhh een kraslotje, wat zou je winnen??",
+    intro: "Disclaimer: het is geen geld",
     verrassing: {
       emoji: "🍫",
       titel: "Reese’s Cups",
-      beschrijving: "Jouw favoriete combinatie van chocolade en pindakaas. Lekker voor jezelf… maar delen mag als je heel lief kijkt.",
+      beschrijving: "Speciaal voor jou omdat je het zo lekker vindt 😉",
     },
   },
 
   // ───────────── Dag 5 · Familiequiz ─────────────
   5: {
     template: "spel",
-    titel: "Hoe goed ken je onze familiequiz?",
-    intro: "✏️ Korte intro. Drie vragen over de quiz die we samen hebben gehost.",
+    titel: "Wat weet je nog van de familiequiz?",
+    intro: "Hier komen drie vragen over de familiequiz van dit jaar. Veel succes!",
     vragen: [
       {
-        vraag: "✏️ Vraag 1 over de familiequiz",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
-        juisteAntwoord: 0, // 0 = eerste optie, 1 = tweede, 2 = derde
-        uitleg: "✏️ Optioneel: een kleine uitleg of grapje na het antwoord.",
+        vraag: "Wie heb je NIET getekend voor de tekenronde?",
+        opties: ["Berre", "Diane", "Stan"],
+        juisteAntwoord: 2, // 0 = eerste optie, 1 = tweede, 2 = derde
+        uitleg: "Je hebt onze Stan niet getekend omdat je zijn dikke nek niet op het blad kreeg.",
       },
       {
-        vraag: "✏️ Vraag 2",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        vraag: "Welk woord moesten ze niet tekenen op de rug?",
+        opties: ["Flesje bier", "Zetel", "Boom"],
         juisteAntwoord: 1,
+        uitleg: "Ze moesten zetel niet tekenen en je bent een knapperd.",
       },
       {
-        vraag: "✏️ Vraag 3",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
-        juisteAntwoord: 2,
+        vraag: "Wie heeft geen persoonlijke boodschap ingesproken",
+        opties: ["Berre", "Romie", "Moemoe"],
+        juisteAntwoord: 0,
+        uitleg: "Berre wou niet...",
       },
     ],
-    beloning: "✏️ Wat ze krijgt als ze alles juist heeft, en je mooiste herinnering aan die avond.",
+    beloning: "Proficiat! Alles is juist! Ik ben heel dankbaar dat ik het samen met jou mocht presenteren en ik vond het echt een geweldige avond ❤️",
   },
 
   // ───────────── Dag 6 · Kidibul ─────────────
   6: {
     template: "cadeau",
     titel: "Dorst gekregen?",
-    intro: "Tik op het cadeau, er wacht je iets lekkers.",
+    intro: "Wat zou er deze keer in het cadeautje zitten? 😉",
     cadeau: {
       emoji: "🥤",
-      naam: "Nog een Kidibul appel-aardbei",
-      beschrijving: "Want één blikje is nooit genoeg. Gezondheid!",
+      naam: "Nog een Kidibul appel-aardbei!",
+      beschrijving: "Op 1 been kunt ge nie staan he 🤷",
     },
   },
 
@@ -126,38 +129,38 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   7: {
     template: "doolhof",
     titel: "Volg je hart door Mol",
-    intro: "Help het hartje door het doolhof. Tik op de pijltjes of gebruik de pijltjestoetsen.",
+    intro: "Ga met het hartje naar het cadeautje.",
     // # = muur, . = pad, S = start, E = einde. Pas het patroon gerust aan.
     raster: [
-      "S.#....",
+      "S......",
       ".#.###.",
-      ".#...#.",
-      ".####.#",
-      ".....#.",
-      "####.##",
+      ".#.#...",
+      ".###.##",
+      "...#...",
+      "######.",
       "......E",
     ],
-    winnaar: "✏️ Jullie herinnering aan de wandeling in Mol. Dit bericht verschijnt als ze het einde bereikt.",
+    winnaar: "Dit doolhof was waarschijnlijk makkelijker dan een parkeerplaats vinden 😉 Ondanks dat stressmomentje, vond ik de wandeling van Mol een van mijn favoriete herinneringen van dit jaar. Ik hou van jou liefie ❤️",
   },
 
   // ───────────── Dag 8 · Peelerz-adventskalender ─────────────
   8: {
     template: "deuren",
-    titel: "Drie deuren, één geluk",
-    intro: "Kies een deur en kijk wat erachter schuilt. Je mag zo vaak proberen als je wilt.",
+    titel: "Pick-a-door",
+    intro: "Kies een deur en kijk welk cadeautje je krijgt. Je mag zo vaak proberen als je wilt.",
     juisteDeur: 1, // 0, 1 of 2: de deur met het echte cadeau
     deuren: [
-      { emoji: "🧦", titel: "✏️ Grappige nepdeur", beschrijving: "✏️ Een grapje, geen echt cadeau." },
-      { emoji: "🍬", titel: "Een Peelerz-adventskalender", beschrijving: "Een eigen adventskalender vol Peelerz-snoepjes, speciaal voor jou. Zo wacht er naast onze kalender nóg een extra zoete verrassing op je." },
-      { emoji: "🧸", titel: "✏️ Nog een nepdeur", beschrijving: "✏️ Nog een grapje." },
+      { emoji: "🧦", titel: "Je kous die je voor de zoveelste keer bij mij bent vergeten", beschrijving: "Alsjeblieft." },
+      { emoji: "🍬", titel: "Een adventkalender?!", beschrijving: "Doe je pakje maar open..." },
+      { emoji: "🧸", titel: "Een heel dikke knuffel", beschrijving: "Van Shimomo" },
     ],
   },
 
   // ───────────── Dag 9 · Parijs ─────────────
   9: {
     template: "fotoboek",
-    titel: "Ons Parijs",
-    ondertitel: "Een klein boekje vol grote herinneringen",
+    titel: "Trip naar Parijs",
+    ondertitel: "Een digitaal fotoboek dat je altijd en overal kan bekijken!",
     // Per pagina een foto toevoegen: haal de // weg en zet het bestand in public/fotos/.
     // Zonder foto verschijnt een mooi fotovakje.
     paginas: [
@@ -171,14 +174,14 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 10 · Reese's ─────────────
   10: {
     template: "liefdesrad",
-    titel: "Draai een beetje liefde",
-    intro: "Elke uitkomst is een klein gelukje voor jou.",
-    vastCadeau: "Reese’s Cups", // Moet exact overeenkomen met de naam van één prijs hieronder. Het rad eindigt altijd hier.
+    titel: "Rad van cadeautjes",
+    intro: "Draai aan het rad en ontdek welk cadeautje je wint...",
+    vastCadeau: "Reese’s Cup", // Moet exact overeenkomen met de naam van één prijs hieronder. Het rad eindigt altijd hier.
     prijzen: [
-      { emoji: "🍫", naam: "Reese’s Cups", beschrijving: "Chocolade met pindakaas. Jouw favoriet!" },
-      { emoji: "🫶", naam: "Knuffeltijd", beschrijving: "Een extra lange knuffel. Nergens anders hoeven zijn." },
-      { emoji: "🌙", naam: "Avondwandeling", beschrijving: "Hand in hand een ommetje maken, met warme chocolademelk achteraf." },
-      { emoji: "🍿", naam: "Filmavond", beschrijving: "Jouw lievelingsfilm, onze favoriete snacks en samen op de bank." },
+      { emoji: "⌚", naam: "Een gouden horloge", beschrijving: "Jouw lievelingsfilm, onze favoriete snacks en samen op de bank." },
+      { emoji: "💅", naam: "Birth of Venus", beschrijving: "Een extra lange knuffel. Nergens anders hoeven zijn." },
+      { emoji: "💸", naam: "1000 euro", beschrijving: "Hand in hand een ommetje maken, met warme chocolademelk achteraf." },
+      { emoji: "🍫", naam: "Reese’s Cup", beschrijving: "Wauw! Je hebt de hoofdprijs gewonnen!!!" },
     ],
   },
 
