@@ -41,9 +41,9 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     foto: foto("dag-01"),
     fotoBeschrijving: "✏️ Korte beschrijving van de foto",
     verhaal: [
-      "We zijn dit jaar een paar keer bij Vivanda gaan eten en ik vond het altijd heel leuk 😁",
-      "Deze foto was toen we drie jaar samen waren 🥰",
-      "Hopelijk gaan we er binnenkort nog eens eten!",
+      "Deze foto is genomen toen we drie jaar samen waren 🥰",
+      "We zijn dit jaar een paar keer bij Vivanda gaan eten en ik vond het altijd heel gezellig 😁",
+      "Hopelijk gaan we er nog heel vaak eten!",
     ],
   },
 
@@ -66,10 +66,10 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     maand: "Januari",
     vertrek: "Thuis",
     bestemming: "Gran Canaria",
-    // foto: foto("dag-03"),   // ← haal de // weg als je een foto in public/fotos/ hebt gezet
+    foto: foto("dag-03"),
     verhaal: [
-      "✏️ Eerste alinea over Gran Canaria.",
-      "✏️ Tweede alinea. Wat wil je van die dagen nooit vergeten?",
+      "Natuurlijk is onze reis naar Gran Canaria een van de mooiste herinneringen van dit jaar!",
+      "Konden we maar terug bij Azafran zitten en genieten van de topservice...",
     ],
   },
 
