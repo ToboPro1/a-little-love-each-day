@@ -3,7 +3,7 @@ import type { DagInhoud } from "./types";
 /*
  * ✏️  HIER PAS JE DE INHOUD AAN
  * Templates: herinnering, cadeau, spel, muziek, brief, kraskaart,
- * liefdesrad, fotopuzzel, speurtocht, vluchtherinnering, fotoboek, adoptie en memoryspel.
+ * liefdesrad, fotopuzzel, speurtocht, vluchtherinnering, fotoboek, adoptie, memoryspel, deuren, doolhof, boterkaaseneieren, jijofik en tijdlijn.
  * Een dag die hier niet staat, toont een lieve "nog even geduld"-pagina.
  * De dag is bereikbaar via /01, /02 ... /24 (dat is de link voor de NFC-tag).
  */
@@ -245,6 +245,20 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Wie houdt het meest van ons?",
     ],
     afsluiting: "Hoe het ook zit: samen zijn we het beste team.",
+  },
+  22: {
+    template: "tijdlijn",
+    titel: "Ons verhaal, stukje voor stukje",
+    intro: "Wat kwam eerst? Zet de vijf momenten van vroeger naar later met de pijltjes. Dit zijn voorbeeldmomenten, nog niet ons echte verhaal.",
+    // Vervang deze voorbeelden en zet ze hier in de echte chronologische volgorde.
+    momenten: [
+      { emoji: "💬", titel: "Het eerste berichtje", toelichting: "Hier komt het verhaal van ons eerste contact." },
+      { emoji: "☕", titel: "Onze eerste date", toelichting: "Hier komt jullie herinnering aan die eerste afspraak." },
+      { emoji: "💋", titel: "Onze eerste kus", toelichting: "Hier komt het verhaal van dat bijzondere moment." },
+      { emoji: "✈️", titel: "Onze eerste reis samen", toelichting: "Hier komt jullie eerste gezamenlijke avontuur." },
+      { emoji: "🎄", titel: "Onze eerste kerst samen", toelichting: "Hier komt jullie warme kerstherinnering." },
+    ],
+    beloning: "Alles op zijn plek. Het mooiste hoofdstuk? Dat schrijven we nog samen. ♥",
   },
   6: {
     template: "kraskaart",

@@ -1,15 +1,4 @@
 # Huidige taken
-- [x] Peelerz-adventskalender als cadeau-onthulling toevoegen op dag 17.
-- [x] De onthulling op mobiel en desktop controleren.
-- [x] Herstelde koptelefoon als cadeau-onthulling toevoegen op dag 16.
-- [x] De onthulling op mobiel en desktop controleren.
-- [x] Kidibul aardbei-appel en Reese’s Cups als herbruikbare cadeaupagina’s toevoegen op dag 14 en 15.
-- [x] Beide cadeau-onthullingen op mobiel en desktop controleren.
-- [x] Memoryspel met aanpasbare voorbeeldparen toevoegen op dag 13.
-- [x] Paren, verkeerde keuzes, herstart en voltooiing testen op mobiel en desktop.
-- [x] Dag 12 als plechtige keizertamarin-adoptieceremonie ontwerpen en toevoegen.
-- [x] De ceremonie en het aanvaarden van de adoptie op mobiel en desktop testen.
-- [x] Het liefdesrad vastzetten op Ontbijt en herhaald draaien controleren.
-- [x] Liefdesrad, fotopuzzel, mini-speurtocht, vluchtherinnering en fotoboek toevoegen met voorbeelden op dag 7–11.
-- [x] Interacties testen op mobiel en desktop.
-- [x] Speurtocht als aanpasbaar voorbeeld houden, zoals gevraagd.
+- [x] Vier spelletjes op dag 18–21 afwerken en testen.
+- [x] Tijdlijn schikken op dag 22 toevoegen met aanpasbare voorbeeldmomenten.
+- [x] Alle vijf spelletjes op mobiel en desktop controleren.

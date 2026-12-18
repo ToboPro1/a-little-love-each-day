@@ -54,7 +54,7 @@ export function parseDoolhof(raster: string[]): DoolhofRaster {
 export function beweeg(pos: Positie, dx: number, dy: number, raster: DoolhofRaster): Positie {
   const x = pos.x + dx;
   const y = pos.y + dy;
-  if (x < 0 || y < 0 || y >= raster.heighte || x >= raster.breedte) return pos;
+  if (x < 0 || y < 0 || y >= raster.hoogte || x >= raster.breedte) return pos;
   if (raster.muren[y]?.[x]) return pos;
   return { x, y };
 }
@@ -82,8 +82,8 @@ export function doolhofOplosbaar(raster: string[]): boolean {
 }
 
 // ── Boter-kaas-en-eieren ─────────────────────────────────────────────────
-export type Speger = "jou" | "tibo";
-export type Vak = Speger | null;
+export type Speler = "jou" | "tibo";
+export type Vak = Speler | null;
 export const LEEG_BORD: Vak[] = Array.from({ length: 9 }, () => null);
 
 const LIJNEN: number[][] = [
@@ -92,7 +92,7 @@ const LIJNEN: number[][] = [
   [0, 4, 8], [2, 4, 6],
 ];
 
-export function winnaarVan(bord: Vak[]): Speger | "gelijk" | null {
+export function winnaarVan(bord: Vak[]): Speler | "gelijk" | null {
   for (const lijn of LIJNEN) {
     const a = bord[lijn[0] ?? -1];
     const b = bord[lijn[1] ?? -1];
@@ -102,7 +102,7 @@ export function winnaarVan(bord: Vak[]): Speger | "gelijk" | null {
   return bord.every(vak => vak !== null) ? "gelijk" : null;
 }
 
-function dreigendeLijn(bord: Vak[], speler: Speger): number | null {
+function dreigendeLijn(bord: Vak[], speler: Speler): number | null {
   for (const lijn of LIJNEN) {
     const waarden = lijn.map(index => bord[index] ?? null);
     if (waarden.filter(vak => vak === speler).length === 2 && waarden.includes(null)) {
@@ -112,7 +112,7 @@ function dreigendeLijn(bord: Vak[], speler: Speger): number | null {
   return null;
 }
 
-/** Tibo wint als hij kan, blokkeert anders jouw dreiging, otherwise centro first. */
+/** Tibo wint als hij kan, blokkeert anders jouw dreiging, kiest anders eerst het midden. */
 export function tiboZet(bord: Vak[], random: () => number = Math.random): number {
   const vrij = bord.map((vak, index) => (vak === null ? index : -1)).filter(index => index >= 0);
   if (vrij.length === 0) return -1;
@@ -124,4 +124,14 @@ export function tiboZet(bord: Vak[], random: () => number = Math.random): number
   const hoeken = [0, 2, 6, 8].filter(index => bord[index] === null);
   const kandidaten = hoeken.length > 0 ? hoeken : vrij;
   return kandidaten[Math.floor(random() * kandidaten.length)] ?? kandidaten[0] ?? -1;
+}
+
+export function verplaatsMoment(volgorde: number[], index: number, richting: -1 | 1): number[] {
+  const doel = index + richting;
+  if (index < 0 || index >= volgorde.length || doel < 0 || doel >= volgorde.length) return volgorde;
+  return swapPieces(volgorde, index, doel);
+}
+
+export function tijdlijnKlopt(volgorde: number[], aantal: number): boolean {
+  return aantal > 0 && volgorde.length === aantal && volgorde.every((moment, index) => moment === index);
 }

@@ -112,18 +112,18 @@ describe("Boter-kaas-en-eieren", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Vak 1: leeg" }));
     expect(screen.getByRole("button", { name: "Vak 1: jouw hartje" })).toBeDisabled();
-    expect(screen.getAllByRole("button", { name: "van Tibo" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: /van Tibo$/ })).toHaveLength(1);
 
     fireEvent.click(screen.getByRole("button", { name: "Vak 1: jouw hartje" }));
-    expect(screen.getAllByRole("button", { name: "van Tibo" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: /van Tibo$/ })).toHaveLength(1);
 
-    for (let i = 0; i < 9 && !/wint|Gelijkspel/.test(screen.getByRole("status").textContent ?? ""); i++) {
+    for (let i = 0; i < 9 && !/win|Gelijkspel/.test(screen.getByRole("status").textContent ?? ""); i++) {
       const leeg = screen.queryAllByRole("button", { name: /leeg$/ });
       const volgende = leeg[0];
       if (!volgende) break;
       fireEvent.click(volgende);
     }
-    expect(screen.getByRole("status")).toHaveTextContent(/wint|Gelijkspel/);
+    expect(screen.getByRole("status")).toHaveTextContent(/win|Gelijkspel/);
 
     fireEvent.click(screen.getByRole("button", { name: "Speel nog een potje" }));
     expect(screen.getByRole("status")).toHaveTextContent("Jij bent aan zet");

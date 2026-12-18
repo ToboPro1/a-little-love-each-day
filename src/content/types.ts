@@ -148,4 +148,13 @@ export type JijOfIk = {
   afsluiting: string;
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk;
+export type Tijdlijn = {
+  template: "tijdlijn";
+  titel: string;
+  intro: string;
+  /** Zet de momenten hier in de juiste chronologische volgorde. */
+  momenten: { emoji: string; titel: string; toelichting: string }[];
+  beloning: string;
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn;

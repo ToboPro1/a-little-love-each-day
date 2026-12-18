@@ -18,10 +18,12 @@ import { DoolhofTemplate } from "./DoolhofTemplate";
 import { BoterKaasEnEierenTemplate } from "./BoterKaasEnEierenTemplate";
 import { JijOfIkTemplate } from "./JijOfIkTemplate";
 
+import { TijdlijnTemplate } from "./TijdlijnTemplate";
+
 const LABELS: Record<DagInhoud["template"], string> = {
   herinnering: "Herinnering", cadeau: "Cadeau", spel: "Spelletje", muziek: "Muziek", brief: "Brief", kraskaart: "Kraskaart",
   liefdesrad: "Liefdesrad", fotopuzzel: "Fotopuzzel", speurtocht: "Speurtocht", vluchtherinnering: "Reisherinnering", fotoboek: "Fotoboek", adoptie: "Adoptie", memoryspel: "Memoryspel",
-  deuren: "Kies een deur", doolhof: "Doolhof", boterkaaseneieren: "Boter-kaas-en-eieren", jijofik: "Jij of ik",
+  deuren: "Kies een deur", doolhof: "Doolhof", boterkaaseneieren: "Boter-kaas-en-eieren", jijofik: "Jij of ik", tijdlijn: "Tijdlijn schikken",
 };
 
 export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | undefined }) {
@@ -55,6 +57,7 @@ export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | un
       {inhoud.template === "doolhof" && <DoolhofTemplate inhoud={inhoud} />}
       {inhoud.template === "boterkaaseneieren" && <BoterKaasEnEierenTemplate inhoud={inhoud} />}
       {inhoud.template === "jijofik" && <JijOfIkTemplate inhoud={inhoud} />}
+      {inhoud.template === "tijdlijn" && <TijdlijnTemplate inhoud={inhoud} />}
     </DayShell>
   );
 }
