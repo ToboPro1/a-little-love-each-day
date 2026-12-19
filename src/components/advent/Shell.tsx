@@ -11,7 +11,6 @@ export function DayShell({ dag, label, children }: { dag: number; label: string;
           <Link to="/" className="rounded-full bg-card/80 px-4 py-2 text-sm font-semibold text-secondary-foreground shadow-card backdrop-blur-sm transition active:scale-95">
             ← Kalender
           </Link>
-          <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold uppercase tracking-widest text-secondary-foreground">{label}</span>
         </header>
         <div className="mb-6 animate-fade-rise text-center">
           <p className="font-script text-2xl text-primary">december</p>
