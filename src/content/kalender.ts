@@ -350,7 +350,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Het wacht al lang op jou.",
     ],
     dossiernummer: "2026/22",
-    adoptant: "Romy Goosens",
+    adoptant: "Romy Goossens",
     getuige: "Tibo Opdebeeck",
     datum: "25/12/2026",
     verklaring: `Door dit document te ondertekenen heeft Romy Goossens officieel een keizertamarin geadopteerd. Proficiat!`,
