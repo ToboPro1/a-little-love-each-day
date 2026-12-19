@@ -229,7 +229,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       { raadsel: "Wat is de kunststijl van het glas in de Wintertuin van de Ursulinen?", hint: "Art ****", code: "Art Deco" },
     ],
     beloning: [
-      "Proficiat! Je hebt alles juist beantwoord!",
+      "Proficiat! Je hebt alles juist beantwoord! ",
       "Ik vond het verrassingstripje naar Mechelen onverwacht en heel leuk. Hopelijk gaan we ooit nog terug om samen de top van de toren te beklimmen 😉",
     ],
   },
@@ -338,8 +338,8 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     22: {
     template: "adoptie",
     titel: "Een officiële mededeling",
-    intro: `Er is een vertrouwelijk dossier op naam van ${naamVanHaar} geregistreerd. Alleen de geadresseerde mag het openen.`,
-    foto: "/__l5e/assets-v1/367636a3-d9b7-4a22-b2f0-b18f12feac8a/keizertamarin-portret.jpg",
+    intro: `Er is een vertrouwelijk dossier op naam van Goossens Romy geregistreerd. Alleen de geadresseerde mag het openen.`,
+    foto: foto("keizertamarin"),
     fotoBeschrijving: "Een keizertamarin met een lange witte snor",
     diersoort: "Keizertamarin",
     // naamDier: "✏️ Naam van jullie adoptieaapje",
@@ -350,16 +350,16 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Het wacht al lang op jou.",
     ],
     dossiernummer: "2026/22",
-    adoptant: naamVanHaar,
-    getuige: naamVanJou,
-    datum: "✏️ Datum van de adoptie",
-    verklaring: `Hierbij wordt vastgesteld dat ${naamVanHaar} de adoptieouder wordt van een keizertamarin: een klein aapje met een grote snor en een nog groter karakter.`,
+    adoptant: "Romy Goosens",
+    getuige: "Tibo Opdebeeck",
+    datum: "25/12/2026",
+    verklaring: `Door dit document te ondertekenen heeft Romy Goossens officieel een keizertamarin geadopteerd. Proficiat!`,
     beloftes: [
       "Ik zal zijn indrukwekkende snor altijd met respect behandelen.",
       "Ik beloof een warm plekje in mijn hart vrij te houden voor mijn adoptieaapje.",
       "Ik zal dit cadeau koesteren als een symbool van onze liefde.",
     ],
-    afsluiting: "Officieel goedgekeurd, met heel veel liefde.",
+    afsluiting: "Officieel goedgekeurd",
   },
 
   // ───────────── Dag 23 · Winterland Hasselt ─────────────
