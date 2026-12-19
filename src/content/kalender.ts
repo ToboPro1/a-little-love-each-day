@@ -339,7 +339,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     template: "adoptie",
     titel: "Een officiële mededeling",
     intro: `Er is een vertrouwelijk dossier op naam van Goossens Romy geregistreerd. Alleen de geadresseerde mag het openen.`,
-    foto: foto("keizertamarin"),
+    foto: foto("Keizertamarin"),
     fotoBeschrijving: "Een keizertamarin met een lange witte snor",
     diersoort: "Keizertamarin",
     // naamDier: "✏️ Naam van jullie adoptieaapje",
