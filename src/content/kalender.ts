@@ -41,9 +41,10 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     foto: foto("dag-01"),
     fotoBeschrijving: "✏️ Korte beschrijving van de foto",
     verhaal: [
-      "Deze foto is genomen toen we drie jaar samen waren 🥰",
-      "We zijn dit jaar een paar keer bij Vivanda gaan eten en ik vond het altijd heel gezellig 😁",
-      "Hopelijk gaan we er nog heel vaak eten!",
+      "Mijn eerste favoriete herinnering van het jaar is ons 3 jaar samen etentje bij Vivanda 🥰",
+      "Het was een heel gezellige en lekkere avond 😋",
+      "Hopelijk gaan we nog heel vaak uit eten de volgende jaren!",
+      "Ik hou van jou ❤️",
     ],
   },
 
@@ -140,7 +141,11 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "######.",
       "......E",
     ],
-    winnaar: "Dit doolhof was waarschijnlijk makkelijker dan een parkeerplaats vinden 😉 Ondanks dat stressmomentje, vond ik de wandeling van Mol een van mijn favoriete herinneringen van dit jaar. Ik hou van jou liefie ❤️",
+    winnaar: [
+      "Dit doolhof was waarschijnlijk makkelijker dan een parkeerplaats vinden 😉",
+      "Ondanks dat stressmomentje, vond ik de wandeling van Mol een van mijn favoriete herinneringen van dit jaar.",
+      "Ik hou van jou liefie ❤️",
+    ],
   },
 
   // ───────────── Dag 8 · Peelerz-adventskalender ─────────────
@@ -216,25 +221,28 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 13 · Mechelen ─────────────
   13: {
     template: "speurtocht",
-    titel: "Terug naar Mechelen",
-    intro: "✏️ Intro. Ze moet op elke plek een code vinden of een vraag over onze dag in Mechelen beantwoorden.",
+    titel: "Verrassingstrip naar Mechelen",
+    intro: "Beantwoord de vragen over Mechelen...",
     stappen: [
-      { raadsel: "✏️ Raadsel 1 over een plek in Mechelen", hint: "✏️ Hint 1", code: "CODE1" },
-      { raadsel: "✏️ Raadsel 2", hint: "✏️ Hint 2", code: "CODE2" },
-      { raadsel: "✏️ Raadsel 3", hint: "✏️ Hint 3", code: "CODE3" },
+      { raadsel: "Wat is de bijnaam van de toren in Mechelen?", hint: "Het verschilt 1 letter met de knapste vrouw van de wereld...", code: "Rommy" },
+      { raadsel: "Wat heeft Tibo gedronken op de boottocht?", hint: "Het is het bier van Mechelen en tevens een van de bijnamen van Mechelaars...", code: "Maneblusser" },
+      { raadsel: "Wat is de kunststijl van het glas in de Wintertuin van de Ursulinen?", hint: "Art ****", code: "Art Deco" },
     ],
-    beloning: "✏️ Gevonden! Jullie herinnering aan Mechelen en wat je haar wilt zeggen.",
+    beloning: [
+      "Proficiat! Je hebt alles juist beantwoord!",
+      "Ik vond het verrassingstripje naar Mechelen onverwacht en heel leuk. Hopelijk gaan we ooit nog terug om samen de top van de toren te beklimmen 😉",
+    ],
   },
 
   // ───────────── Dag 14 · Gerepareerde koptelefoon ─────────────
   14: {
-    template: "cadeau",
-    titel: "Eindelijk weer jouw muziek",
-    intro: "Tik op het cadeau. Er zit iets in waar je al heel lang op hebt gewacht.",
-    cadeau: {
-      emoji: "🎧",
-      naam: "Jouw koptelefoon is hersteld!",
-      beschrijving: "Na al die tijd wachten is hij eindelijk weer helemaal in orde. Zet je favoriete muziek maar klaar: vanaf nu klinkt alles weer zoals het hoort.",
+    template: "kraskaart",
+    titel: "Its your lucky day!",
+    intro: "Krassen maar...",
+    verrassing: {
+      emoji: "🎵",
+      titel: "Je hebt er lang op gewacht...",
+      beschrijving: "Open je cadeautje...",
     },
   },
 
@@ -254,7 +262,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 16 · Reese's ─────────────
   16: {
     template: "kraskaart",
-    titel: "Krassen maar!",
+    titel: "Its !",
     intro: "Onder dit laagje zit iets zoets.",
     verrassing: {
       emoji: "🍫",
@@ -294,11 +302,11 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 19 · Halloween Star Wars-cosplay ─────────────
   19: {
     template: "fotopuzzel",
-    titel: "Leg onze cosplay weer samen",
-    intro: "Tik op twee stukjes om ze te verwisselen. Maak de foto compleet!",
+    titel: "Halloween-puzzel",
+    intro: "Tik op twee stukjes om ze te verwisselen en breng Anakin en Luke tot leven!",
     foto: foto("dag-19"),
-    fotoBeschrijving: "✏️ Onze Star Wars-cosplay met Halloween",
-    boodschap: "✏️ Jullie herinnering aan Halloween en de cosplay.",
+    fotoBeschrijving: "Star Wars Padel",
+    boodschap: "Ik vond het verkleden en padellen met Halloween heel leuk met jou 🥰",
   },
 
   // ───────────── Dag 20 · Reese's ─────────────
@@ -316,35 +324,42 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 21 · Theater ─────────────
   21: {
     template: "herinnering",
-    titel: "✏️ Titel, bv. Samen op het podium",
-    datum: "✏️ Datum of periode",
+    titel: "Samen toneel spelen",
+    datum: "Oktober - ...",
     foto: foto("dag-21"),
     fotoBeschrijving: "✏️ Korte beschrijving van de foto",
     verhaal: [
-      "✏️ Eerste alinea over samen toneelspelen.",
-      "✏️ Tweede alinea.",
+      "Ik vind het echt geweldig om samen met jou toneel te kunnen spelen ☺️",
+      "Ik kijk al uit naar de voorstellingen!",
     ],
   },
 
   // ───────────── Dag 22 · Keizertamarin-adoptie ─────────────
-  22: {
+    22: {
     template: "adoptie",
-    titel: "Een koninklijke aankondiging",
-    intro: `Het hof verzoekt ${naamVanHaar} deze verzegelde akte met de grootste plechtigheid te openen.`,
+    titel: "Een officiële mededeling",
+    intro: `Er is een vertrouwelijk dossier op naam van ${naamVanHaar} geregistreerd. Alleen de geadresseerde mag het openen.`,
     foto: "/__l5e/assets-v1/367636a3-d9b7-4a22-b2f0-b18f12feac8a/keizertamarin-portret.jpg",
-    fotoBeschrijving: "Een keizertamarin met een lange witte snor, een gouden kroon en een koninklijke mantel",
+    fotoBeschrijving: "Een keizertamarin met een lange witte snor",
     diersoort: "Keizertamarin",
-    vorstelijkeTitel: "Zijne Snorheid",
+    // naamDier: "✏️ Naam van jullie adoptieaapje",
+    aanwijzingen: [
+      "Het is klein, maar het heeft een heel groot hart.",
+      "Het heeft een opvallende, lange snor.",
+      "Het woont normaal in de bomen van het Amazonewoud.",
+      "Het wacht al lang op jou.",
+    ],
+    dossiernummer: "2026/22",
     adoptant: naamVanHaar,
     getuige: naamVanJou,
     datum: "✏️ Datum van de adoptie",
-    verklaring: `Bij deze wordt plechtig verklaard dat ${naamVanHaar} vanaf vandaag de trotse adoptieouder is van een keizertamarin. Een klein aapje met een grote snor en een onmiskenbaar koninklijke uitstraling.`,
+    verklaring: `Hierbij wordt vastgesteld dat ${naamVanHaar} de adoptieouder wordt van een keizertamarin: een klein aapje met een grote snor en een nog groter karakter.`,
     beloftes: [
-      "Ik zal zijn indrukwekkende snor altijd met de nodige eerbied begroeten.",
-      "Ik beloof ons geadopteerde aapje een warm plekje in mijn hart te geven.",
-      "Ik zal dit bijzondere cadeau koesteren als een symbool van onze liefde.",
+      "Ik zal zijn indrukwekkende snor altijd met respect behandelen.",
+      "Ik beloof een warm plekje in mijn hart vrij te houden voor mijn adoptieaapje.",
+      "Ik zal dit cadeau koesteren als een symbool van onze liefde.",
     ],
-    afsluiting: "Gezegeld met liefde, goedgekeurd door Zijne Snorheid.",
+    afsluiting: "Officieel goedgekeurd, met heel veel liefde.",
   },
 
   // ───────────── Dag 23 · Winterland Hasselt ─────────────
