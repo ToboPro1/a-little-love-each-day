@@ -96,7 +96,11 @@ export type Adoptie = {
   foto: string;
   fotoBeschrijving: string;
   diersoort: string;
-  vorstelijkeTitel: string;
+  /** Optioneel: de naam van jullie adoptieaapje. */
+  naamDier?: string;
+  /** Hints die één voor één verschijnen, vóór de onthulling. */
+  aanwijzingen: string[];
+  dossiernummer: string;
   adoptant: string;
   getuige: string;
   datum: string;

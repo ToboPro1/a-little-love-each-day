@@ -69,16 +69,26 @@ describe("Interactive calendar rules", () => {
     }
     expect(screen.getByText(inhoud.beloning)).toBeInTheDocument();
   });
-  it("opens the adoption deed before allowing a ceremonial acceptance", () => {
-    const inhoud = vind("adoptie");
-    if (inhoud?.template !== "adoptie") throw Error("Missing adoption ceremony");
-    render(<AdoptieTemplate inhoud={inhoud} />);
-    expect(screen.queryByText("Officiële adoptieakte")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Verbreek het zegel en open de adoptieakte" }));
-    expect(screen.getByText("Officiële adoptieakte")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Ik aanvaard deze adoptie plechtig" }));
-    expect(screen.getByRole("status")).toHaveTextContent("De ceremonie is voltrokken");
-    expect(screen.getByRole("status")).toHaveTextContent(inhoud.adoptant);
+  it("walks through the suspenseful adoption ceremony", () => {
+    vi.useFakeTimers();
+    try {
+      const inhoud = vind("adoptie");
+      if (inhoud?.template !== "adoptie") throw Error("Missing adoption ceremony");
+      render(<AdoptieTemplate inhoud={inhoud} />);
+      expect(screen.queryByText("Officiële adoptieakte")).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Open het dossier" }));
+      act(() => { vi.advanceTimersByTime(10000); });
+      fireEvent.click(screen.getByRole("button", { name: "Lees het dossier" }));
+      act(() => { vi.advanceTimersByTime(14000); });
+      fireEvent.click(screen.getByRole("button", { name: "Onthul de inhoud" }));
+      act(() => { vi.advanceTimersByTime(3100); });
+      act(() => { vi.advanceTimersByTime(3000); });
+      expect(screen.getByText(/adopteren\?/)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Ja, ik wil!" }));
+      fireEvent.click(screen.getByRole("button", { name: "Houd ingedrukt om de akte te ondertekenen" }));
+      expect(screen.getByText("Officiële adoptieakte")).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent(inhoud.adoptant);
+    } finally { vi.useRealTimers(); }
   });
   it("bounds photo-book navigation and resets on closing", () => {
     const inhoud = vind("fotoboek");
