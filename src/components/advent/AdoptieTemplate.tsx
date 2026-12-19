@@ -6,7 +6,7 @@ import { Confetti } from "./Confetti";
 
 type Fase = "verzegeld" | "controle" | "aanwijzingen" | "aftellen" | "onthulling" | "belofte" | "akte";
 
-const HOUDTIJD = 1600; // ms ingedrukt houden om te ondertekenen
+const HOUDTIJD = 3000; // ms ingedrukt houden om te ondertekenen
 
 const minderBeweging = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -61,10 +61,10 @@ export function AdoptieTemplate({ inhoud }: { inhoud: Adoptie }) {
     "Inhoud van het dossier wordt gelezen…",
   ];
   const controleN = controleRegels.length;
-  const controleZichtbaar = useDrip(controleN + 1, 1200, fase === "controle");
+  const controleZichtbaar = useDrip(controleN + 1, 2000, fase === "controle");
   const controleKlaar = controleZichtbaar > controleN;
   const aanwijzingN = inhoud.aanwijzingen.length + 1; // +1 voor de openingszin
-  const aanwijzingZichtbaar = useDrip(aanwijzingN + 1, 2200, fase === "aanwijzingen");
+  const aanwijzingZichtbaar = useDrip(aanwijzingN + 1, 5000, fase === "aanwijzingen");
   const aanwijzingenKlaar = aanwijzingZichtbaar > aanwijzingN;
 
   // Aftellen 3 – 2 – 1 en dan onthullen
@@ -72,7 +72,7 @@ export function AdoptieTemplate({ inhoud }: { inhoud: Adoptie }) {
     if (fase !== "aftellen") return;
     if (minderBeweging()) { setFase("onthulling"); return; }
     let c = 3; setTeller(3);
-    const id = setInterval(() => { c--; if (c <= 0) { clearInterval(id); setFase("onthulling"); } else setTeller(c); }, 1000);
+    const id = setInterval(() => { c--; if (c <= 0) { clearInterval(id); setFase("onthulling"); } else setTeller(c); }, 2000);
     return () => clearInterval(id);
   }, [fase]);
 
@@ -180,11 +180,11 @@ export function AdoptieTemplate({ inhoud }: { inhoud: Adoptie }) {
 
   // ─────────────── 3 · aanwijzingen ───────────────
   if (fase === "aanwijzingen") {
-    const regels = ["Het dossier bevat een levend wezen.", ...inhoud.aanwijzingen];
+    const regels = ["Het dossier is geopend...", ...inhoud.aanwijzingen];
     return (
       <div className="space-y-6">
         <style>{STIJL}</style>
-        <Title>Inhoud van het dossier</Title>
+        <Title>Dossier K.T.</Title>
         <Card className="animate-fade-rise space-y-5 border-2 border-primary/30 bg-paper px-6 py-6 text-center">
           {kop}
           {regels.slice(0, Math.min(aanwijzingZichtbaar, aanwijzingN)).map((regel, i) => (
@@ -211,7 +211,7 @@ export function AdoptieTemplate({ inhoud }: { inhoud: Adoptie }) {
     return (
       <div className="space-y-6 text-center">
         <style>{STIJL}</style>
-        <p className="font-script text-3xl text-primary">{klaar ? "Het is…" : "De inhoud wordt onthuld in"}</p>
+        <p className="font-script text-3xl text-primary">{klaar ? "Het is…" : "Hou je klaar..."}</p>
         <div className="relative mx-auto aspect-square w-72 max-w-full overflow-hidden rounded-3xl border-4 border-paper bg-neutral-900 shadow-soft">
           <div
             className="adoptie-anim h-full w-full"
