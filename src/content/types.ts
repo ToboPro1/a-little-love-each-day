@@ -172,6 +172,8 @@ export type Fotowolk = {
   map: string;
   /** Optie A: de echte bestandsnamen in de map, bv. ["IMG_4611.JPEG", "IMG_4612.JPEG"]. De volgorde van de lijst is de volgorde bij het bladeren. */
   bestanden?: string[];
+  /** Optioneel: map met kleine voorbeeldversies (zelfde bestandsnamen), bv. "/fotos/Parijs/klein". De wolk toont die; de grote foto laadt pas bij vergroten. */
+  miniaturen?: string;
   /** Optie B (zonder lijst): hoeveel foto's er zijn, genummerd 1.jpg t.e.m. aantal. */
   aantal?: number;
   /** Bestandsextensie bij optie B, standaard "jpg". */

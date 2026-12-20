@@ -32,6 +32,15 @@ describe("Fotowolk", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("toont het vergrote scherm los van de wolk, bovenop alles", () => {
+    const { container } = render(<FotowolkTemplate inhoud={voorbeeld} />);
+    fireEvent.click(screen.getByRole("button", { name: "Foto 1 vergroten" }));
+    const dialoog = screen.getByRole("dialog");
+    expect(container.contains(dialoog)).toBe(false);
+    expect(dialoog.parentElement).toBe(document.body);
+    expect(dialoog.className).toContain("z-[1000]");
+  });
+
   it("gaat rond van de eerste naar de laatste foto", () => {
     render(<FotowolkTemplate inhoud={voorbeeld} />);
     fireEvent.click(screen.getByRole("button", { name: "Foto 1 vergroten" }));
@@ -46,6 +55,21 @@ describe("Fotowolk", () => {
     expect(bronnen).toEqual(["/fotos/parijs/IMG_4611.JPEG", "/fotos/parijs/Mijn%20foto.JPEG", "/fotos/parijs/IMG_4613.JPEG"]);
     fireEvent.click(screen.getByRole("button", { name: "Foto 3 vergroten" }));
     expect(screen.getByRole("dialog")).toHaveAccessibleName("Foto 3 van 3");
+  });
+
+  it("toont kleine versies in de wolk en de grote foto bij vergroten", () => {
+    const inhoud: Fotowolk = { template: "fotowolk", titel: "Parijs", intro: "Kijk rond", map: "/fotos/Parijs", miniaturen: "/fotos/Parijs/klein", bestanden: ["IMG_1.JPEG", "IMG_2.JPEG"] };
+    const { container } = render(<FotowolkTemplate inhoud={inhoud} />);
+    expect(Array.from(container.querySelectorAll("img")).map((i) => i.getAttribute("src"))).toEqual(["/fotos/Parijs/klein/IMG_1.JPEG", "/fotos/Parijs/klein/IMG_2.JPEG"]);
+    fireEvent.click(screen.getByRole("button", { name: "Foto 1 vergroten" }));
+    expect(screen.getByAltText("Foto 1")).toHaveAttribute("src", "/fotos/Parijs/IMG_1.JPEG");
+  });
+
+  it("valt terug op de grote foto als de kleine ontbreekt", () => {
+    const inhoud: Fotowolk = { template: "fotowolk", titel: "Parijs", intro: "Kijk rond", map: "/fotos/Parijs", miniaturen: "/fotos/Parijs/klein", bestanden: ["IMG_1.JPEG"] };
+    const { container } = render(<FotowolkTemplate inhoud={inhoud} />);
+    fireEvent.error(container.querySelector("img")!);
+    expect(container.querySelector("img")).toHaveAttribute("src", "/fotos/Parijs/IMG_1.JPEG");
   });
 
   it("staat als dag in de kalender", () => {

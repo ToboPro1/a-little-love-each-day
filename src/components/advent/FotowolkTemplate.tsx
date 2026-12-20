@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Camera, ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Fotowolk } from "@/content/types";
@@ -13,19 +14,27 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
   const ext = inhoud.extensie ?? "jpg";
   const bestanden = inhoud.bestanden;
   const aantal = bestanden?.length ?? inhoud.aantal ?? 0;
-  const bron = useCallback(
-    (nr: number) => (bestanden ? `${inhoud.map}/${encodeURIComponent(bestanden[nr - 1] ?? "")}` : `${inhoud.map}/${nr}.${ext}`),
-    [bestanden, inhoud.map, ext],
+  const bestandsnaam = useCallback(
+    (nr: number) => (bestanden ? encodeURIComponent(bestanden[nr - 1] ?? "") : `${nr}.${ext}`),
+    [bestanden, ext],
+  );
+  const bron = useCallback((nr: number) => `${inhoud.map}/${bestandsnaam(nr)}`, [inhoud.map, bestandsnaam]);
+  // kleine versie voor in de wolk (valt terug op de grote als die niet bestaat)
+  const miniBron = useCallback(
+    (nr: number) => (inhoud.miniaturen ? `${inhoud.miniaturen}/${bestandsnaam(nr)}` : bron(nr)),
+    [inhoud.miniaturen, bestandsnaam, bron],
   );
   const { items, wereld } = useMemo(() => maakWolk(aantal), [aantal]);
   const [open, setOpen] = useState<number | null>(null);
   const [kapot, setKapot] = useState<Set<number>>(() => new Set());
+  const [miniKapot, setMiniKapot] = useState<Set<number>>(() => new Set());
   const scroller = useRef<HTMLDivElement>(null);
   const sleep = useRef({ actief: false, bewogen: false, x: 0, y: 0, sl: 0, st: 0 });
   const terug = useRef<HTMLElement | null>(null);
   const sluitKnop = useRef<HTMLButtonElement>(null);
   const swipeX = useRef<number | null>(null);
 
+  const markeerMiniKapot = (nr: number) => setMiniKapot((s) => (s.has(nr) ? s : new Set(s).add(nr)));
   const markeerKapot = (nr: number) => setKapot((s) => (s.has(nr) ? s : new Set(s).add(nr)));
   const beschrijving = (nr: number) => inhoud.beschrijvingen?.[nr];
 
@@ -40,6 +49,15 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
   const toon = useCallback((nr: number) => { terug.current = document.activeElement as HTMLElement | null; setOpen(nr); }, []);
   const sluit = useCallback(() => { setOpen(null); terug.current?.focus?.(); }, []);
   const volgende = useCallback((d: number) => setOpen((o) => (o === null ? o : ((o - 1 + d + aantal) % aantal) + 1)), [aantal]);
+
+  // laad alvast de vorige en volgende grote foto, zodat bladeren snel gaat
+  useEffect(() => {
+    if (open === null || aantal < 2) return;
+    for (const nr of [(open % aantal) + 1, ((open - 2 + aantal) % aantal) + 1]) {
+      const img = new Image();
+      img.src = bron(nr);
+    }
+  }, [open, aantal, bron]);
 
   useEffect(() => {
     if (open === null) return;
@@ -86,7 +104,7 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
         onClickCapture={(e) => { if (sleep.current.bewogen) { e.stopPropagation(); e.preventDefault(); sleep.current.bewogen = false; } }}
         role="group"
         aria-label={`Fotowolk met ${aantal} foto's`}
-        className="-mx-5 h-[68dvh] min-h-[420px] cursor-grab overflow-auto bg-secondary/40 shadow-inner [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+        className="isolate -mx-5 h-[68dvh] min-h-[420px] cursor-grab overflow-auto bg-secondary/40 shadow-inner [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
       >
         <div className="relative" style={{ width: wereld, height: wereld }}>
           {items.map((p) => (
@@ -103,7 +121,7 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
                     <Camera aria-hidden className="size-7 stroke-1" />
                   </span>
                 ) : (
-                  <img src={bron(p.nr)} alt="" loading="lazy" decoding="async" draggable={false} onError={() => markeerKapot(p.nr)} className="w-full rounded-sm object-cover" style={{ height: p.hoogte }} />
+                  <img src={miniKapot.has(p.nr) ? bron(p.nr) : miniBron(p.nr)} alt="" loading="lazy" decoding="async" draggable={false} onError={() => (inhoud.miniaturen && !miniKapot.has(p.nr) ? markeerMiniKapot(p.nr) : markeerKapot(p.nr))} className="w-full rounded-sm object-cover" style={{ height: p.hoogte }} />
                 )}
               </button>
             </div>
@@ -117,12 +135,12 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
         </Card>
       )}
 
-      {open !== null && (
+      {open !== null && typeof document !== "undefined" && createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Foto ${open} van ${aantal}`}
-          className="fixed inset-0 z-50 flex animate-fade-rise flex-col bg-black/90 text-white"
+          className="fixed inset-0 z-[1000] flex flex-col bg-black/90 text-white"
           onClick={(e) => { if (e.target === e.currentTarget) sluit(); }}
           onPointerDown={(e) => { swipeX.current = e.clientX; }}
           onPointerUp={(e) => {
@@ -147,7 +165,8 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
             <button type="button" onClick={() => volgende(1)} aria-label="Volgende foto" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/15 p-2 transition active:scale-90"><ChevronRight aria-hidden className="size-7" /></button>
           </div>
           <p className="min-h-14 px-6 pb-6 pt-3 text-center font-script text-2xl text-white/90">{beschrijving(open) ?? ""}</p>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
