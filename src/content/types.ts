@@ -133,6 +133,9 @@ export type Doolhof = {
   /** Rijen van het doolhof: # = muur, . = pad, S = start, E = einde. */
   raster: string[];
   winnaar: string;
+  /** Optioneel: een foto die verschijnt als ze het einde bereikt. */
+  foto?: string;
+  fotoBeschrijving?: string;
 };
 
 export type BoterKaasEnEieren = {

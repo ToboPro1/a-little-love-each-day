@@ -15,6 +15,7 @@ export function DoolhofTemplate({ inhoud }: { inhoud: Doolhof }) {
   const veld = useMemo(() => parseDoolhof(inhoud.raster), [inhoud.raster]);
   const [positie, setPositie] = useState(veld.start);
   const [stappen, setStappen] = useState(0);
+  const [fotoFout, setFotoFout] = useState(false);
   const gewonnen = positie.x === veld.einde.x && positie.y === veld.einde.y;
 
   function zetStap(dx: number, dy: number) {
@@ -82,6 +83,11 @@ export function DoolhofTemplate({ inhoud }: { inhoud: Doolhof }) {
         <>
           <Confetti />
           <Card className="animate-pop-in text-center">
+            {inhoud.foto && !fotoFout && (
+              <figure className="mx-auto mb-5 w-[85%] -rotate-2 rounded-2xl bg-paper p-3 pb-8 shadow-card">
+                <img src={inhoud.foto} alt={inhoud.fotoBeschrijving ?? ""} width={800} height={800} onError={() => setFotoFout(true)} className="aspect-square w-full rounded-lg object-cover" />
+              </figure>
+            )}
             <div aria-hidden className="mb-3 text-5xl">💞</div>
             <p role="status" className="font-script text-3xl text-primary">{inhoud.winnaar}</p>
           </Card>

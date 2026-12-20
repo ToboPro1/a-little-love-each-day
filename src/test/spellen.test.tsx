@@ -153,3 +153,14 @@ describe("Jij of ik", () => {
     expect(screen.queryByText(inhoud.afsluiting)).not.toBeInTheDocument();
   });
 });
+
+describe("Doolhof foto", () => {
+  it("toont de foto pas na het bereiken van het einde", () => {
+    const inhoud: Doolhof = { template: "doolhof", titel: "Mol", intro: "Wandel", raster: ["S.E"], winnaar: "Gevonden!", foto: "/fotos/dag-07.jpg", fotoBeschrijving: "Onze wandeling in Mol" };
+    render(<DoolhofTemplate inhoud={inhoud} />);
+    expect(screen.queryByAltText("Onze wandeling in Mol")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Een stap naar rechts" }));
+    fireEvent.click(screen.getByRole("button", { name: "Een stap naar rechts" }));
+    expect(screen.getByAltText("Onze wandeling in Mol")).toBeInTheDocument();
+  });
+});
