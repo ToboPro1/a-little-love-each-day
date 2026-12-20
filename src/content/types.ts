@@ -170,9 +170,11 @@ export type Fotowolk = {
   intro: string;
   /** Map met de foto's, bv. "/fotos/parijs". De foto's heten 1.jpg, 2.jpg, 3.jpg, … */
   map: string;
-  /** Hoeveel foto's er zijn (1 t.e.m. aantal). */
-  aantal: number;
-  /** Bestandsextensie, standaard "jpg". */
+  /** Optie A: de echte bestandsnamen in de map, bv. ["IMG_4611.JPEG", "IMG_4612.JPEG"]. De volgorde van de lijst is de volgorde bij het bladeren. */
+  bestanden?: string[];
+  /** Optie B (zonder lijst): hoeveel foto's er zijn, genummerd 1.jpg t.e.m. aantal. */
+  aantal?: number;
+  /** Bestandsextensie bij optie B, standaard "jpg". */
   extensie?: string;
   /** Optioneel: een bijschrift per fotonummer, bv. { 3: "Eiffeltoren bij zonsondergang" }. */
   beschrijvingen?: Record<number, string>;

@@ -11,8 +11,13 @@ const STIJL = `
 
 export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
   const ext = inhoud.extensie ?? "jpg";
-  const bron = useCallback((nr: number) => `${inhoud.map}/${nr}.${ext}`, [inhoud.map, ext]);
-  const { items, wereld } = useMemo(() => maakWolk(inhoud.aantal), [inhoud.aantal]);
+  const bestanden = inhoud.bestanden;
+  const aantal = bestanden?.length ?? inhoud.aantal ?? 0;
+  const bron = useCallback(
+    (nr: number) => (bestanden ? `${inhoud.map}/${encodeURIComponent(bestanden[nr - 1] ?? "")}` : `${inhoud.map}/${nr}.${ext}`),
+    [bestanden, inhoud.map, ext],
+  );
+  const { items, wereld } = useMemo(() => maakWolk(aantal), [aantal]);
   const [open, setOpen] = useState<number | null>(null);
   const [kapot, setKapot] = useState<Set<number>>(() => new Set());
   const scroller = useRef<HTMLDivElement>(null);
@@ -34,7 +39,7 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
 
   const toon = useCallback((nr: number) => { terug.current = document.activeElement as HTMLElement | null; setOpen(nr); }, []);
   const sluit = useCallback(() => { setOpen(null); terug.current?.focus?.(); }, []);
-  const volgende = useCallback((d: number) => setOpen((o) => (o === null ? o : ((o - 1 + d + inhoud.aantal) % inhoud.aantal) + 1)), [inhoud.aantal]);
+  const volgende = useCallback((d: number) => setOpen((o) => (o === null ? o : ((o - 1 + d + aantal) % aantal) + 1)), [aantal]);
 
   useEffect(() => {
     if (open === null) return;
@@ -80,7 +85,7 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
         onPointerLeave={sleepStop}
         onClickCapture={(e) => { if (sleep.current.bewogen) { e.stopPropagation(); e.preventDefault(); sleep.current.bewogen = false; } }}
         role="group"
-        aria-label={`Fotowolk met ${inhoud.aantal} foto's`}
+        aria-label={`Fotowolk met ${aantal} foto's`}
         className="-mx-5 h-[68dvh] min-h-[420px] cursor-grab overflow-auto bg-secondary/40 shadow-inner [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
       >
         <div className="relative" style={{ width: wereld, height: wereld }}>
@@ -116,7 +121,7 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Foto ${open} van ${inhoud.aantal}`}
+          aria-label={`Foto ${open} van ${aantal}`}
           className="fixed inset-0 z-50 flex animate-fade-rise flex-col bg-black/90 text-white"
           onClick={(e) => { if (e.target === e.currentTarget) sluit(); }}
           onPointerDown={(e) => { swipeX.current = e.clientX; }}
@@ -127,7 +132,7 @@ export function FotowolkTemplate({ inhoud }: { inhoud: Fotowolk }) {
           }}
         >
           <div className="flex items-center justify-between px-4 pb-2 pt-4">
-            <span className="text-sm font-semibold tabular-nums text-white/80">{open} / {inhoud.aantal}</span>
+            <span className="text-sm font-semibold tabular-nums text-white/80">{open} / {aantal}</span>
             <button ref={sluitKnop} type="button" onClick={sluit} aria-label="Sluiten" className="rounded-full bg-white/15 p-2 transition active:scale-90"><X aria-hidden className="size-6" /></button>
           </div>
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-2" onClick={(e) => { if (e.target === e.currentTarget) sluit(); }}>

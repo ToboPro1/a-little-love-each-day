@@ -39,6 +39,15 @@ describe("Fotowolk", () => {
     expect(screen.getByRole("dialog")).toHaveAccessibleName("Foto 5 van 5");
   });
 
+  it("gebruikt een lijst met echte bestandsnamen (ook met spaties of hoofdletters)", () => {
+    const inhoud: Fotowolk = { template: "fotowolk", titel: "Parijs", intro: "Kijk rond", map: "/fotos/parijs", bestanden: ["IMG_4611.JPEG", "Mijn foto.JPEG", "IMG_4613.JPEG"] };
+    const { container } = render(<FotowolkTemplate inhoud={inhoud} />);
+    const bronnen = Array.from(container.querySelectorAll("img")).map((i) => i.getAttribute("src"));
+    expect(bronnen).toEqual(["/fotos/parijs/IMG_4611.JPEG", "/fotos/parijs/Mijn%20foto.JPEG", "/fotos/parijs/IMG_4613.JPEG"]);
+    fireEvent.click(screen.getByRole("button", { name: "Foto 3 vergroten" }));
+    expect(screen.getByRole("dialog")).toHaveAccessibleName("Foto 3 van 3");
+  });
+
   it("staat als dag in de kalender", () => {
     expect(vind("fotowolk")?.template).toBe("fotowolk");
   });
