@@ -165,15 +165,15 @@ export function VluchtherinneringTemplate({ inhoud }: { inhoud: Vluchtherinnerin
   }
 
   return <div className="space-y-6 text-center"><Title>{inhoud.titel}</Title>
-    <p className="font-script text-2xl text-primary">Mijn favoriete herinnering van {inhoud.maand.toLocaleLowerCase("nl")}</p>
+    <p className="font-script text-2xl text-primary">Onze verste reis samen</p>
     <section className="overflow-hidden rounded-3xl bg-paper shadow-card">
-      <div className="flex items-center justify-between bg-secondary px-5 py-3 text-secondary-foreground"><span className="text-xs font-bold uppercase tracking-widest">Boarding pass · {inhoud.maand}</span><Heart aria-hidden className="size-4" /></div>
+      <div className="flex items-center justify-between bg-secondary px-5 py-3 text-secondary-foreground"><span className="text-xs font-bold uppercase tracking-widest">Boarding pass</span><Heart aria-hidden className="size-4" /></div>
       <Scene reduce={reduce} vertrek={inhoud.vertrek} bestemming={inhoud.bestemming} pathRef={pathRef} trailRef={trailRef} planeRef={planeRef} />
-      <div className="border-t border-dashed border-primary-glow px-5 py-4"><p role="status" className="mb-3 text-sm text-muted-foreground">{phase === "ready" ? "Twee plaatsen. Eén mooie herinnering." : phase === "flying" ? `Onderweg naar ${inhoud.bestemming}…` : `Geland in ${inhoud.bestemming} ♥`}</p>
+      <div className="border-t border-dashed border-primary-glow px-5 py-4"><p role="status" className="mb-3 text-sm text-muted-foreground">{phase === "ready" ? "Klik hieronder om op te stijgen 😁" : phase === "flying" ? `Onderweg naar ${inhoud.bestemming}…` : `Geland in ${inhoud.bestemming} ♥`}</p>
         {phase === "ready" ? <Button className="rounded-full" onClick={depart}><Plane aria-hidden />Vlieg naar onze herinnering</Button> : phase === "flying" ? <Button variant="ghost" onClick={() => { stop(); setPhase("landed"); }}>Land meteen</Button> : <Button variant="ghost" onClick={() => setPhase("ready")}>Vlieg nog eens</Button>}
       </div>
     </section>
     {phase === "landed" && <Confetti />}
-    {phase === "landed" && <div className="animate-fade-rise space-y-5"><FotoVak {...(inhoud.foto ? { foto: inhoud.foto } : {})} beschrijving={`Samen op ${inhoud.bestemming}`} /><Card><Sun aria-hidden className="mx-auto mb-3 size-7 text-primary" /><h2 className="mb-4 text-2xl">{inhoud.bestemming}, met jou</h2><div className="space-y-3 text-left leading-relaxed">{inhoud.verhaal.map((p, i) => <p key={i}>{p}</p>)}</div></Card></div>}
+    {phase === "landed" && <div className="animate-fade-rise space-y-5"><FotoVak {...(inhoud.foto ? { foto: inhoud.foto } : {})} beschrijving={`Samen op ${inhoud.bestemming}`} /><Card><Sun aria-hidden className="mx-auto mb-3 size-7 text-primary" /><h2 className="mb-4 text-2xl">Samen eten in Azafran</h2><div className="space-y-3 text-left leading-relaxed">{inhoud.verhaal.map((p, i) => <p key={i}>{p}</p>)}</div></Card></div>}
   </div>;
 }
