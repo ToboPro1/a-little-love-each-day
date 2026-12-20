@@ -39,11 +39,10 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Drie jaar samen etentje",
     datum: "9 januari 2026",
     foto: foto("dag-01"),
-    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    fotoBeschrijving: "Knapperd bij Vivanda",
     verhaal: [
       "Mijn eerste favoriete herinnering van het jaar is ons 3 jaar samen etentje bij Vivanda 🥰",
-      "Het was een heel gezellige en lekkere avond 😋",
-      "Hopelijk gaan we nog heel vaak uit eten de volgende jaren!",
+      "Het was een heel gezellige en lekkere avond 😋 Hopelijk gaan we nog heel vaak uit eten de volgende jaren!",
       "Ik hou van jou ❤️",
     ],
   },
