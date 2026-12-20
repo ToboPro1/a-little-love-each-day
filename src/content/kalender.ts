@@ -110,7 +110,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
         uitleg: "Berre wou niet...",
       },
     ],
-    beloning: "Proficiat! Alles is juist! Ik ben heel dankbaar dat ik het samen met jou mocht presenteren en ik vond het echt een geweldige avond ❤️",
+    beloning: "Proficiat! Alles is juist! Dit is een van mijn favoriete momenten met jou van het afgelopen jaar 😊 Ik ben heel dankbaar dat ik het samen met jou mocht presenteren en ik vond het echt een geweldige avond ❤️",
   },
 
   // ───────────── Dag 6 · Kidibul ─────────────
