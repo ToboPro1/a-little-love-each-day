@@ -21,7 +21,7 @@ describe("Interactive calendar rules", () => {
     for (let spin = 0; spin < 4; spin++) {
       fireEvent.click(screen.getByRole("button", { name: spin === 0 ? "Draai het liefdesrad" : "Draai nog eens" }));
       expect(screen.getByRole("button", { name: "Het rad draait…" })).toBeDisabled();
-      act(() => { vi.advanceTimersByTime(2700); });
+      act(() => { vi.advanceTimersByTime(5600); });
       expect(screen.getByRole("status")).toHaveTextContent(inhoud.vastCadeau);
       const ander = inhoud.prijzen.find(p => p.naam !== inhoud.vastCadeau);
       if (ander) expect(screen.getByRole("status")).not.toHaveTextContent(ander.naam);
