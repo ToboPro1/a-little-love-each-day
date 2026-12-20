@@ -14,6 +14,18 @@ const polair = (r: number, graden: number): [number, number] => {
   const a = (graden * Math.PI) / 180;
   return [r * Math.sin(a), -r * Math.cos(a)];
 };
+/** Verdeel een lange naam over twee regels (op een spatie), zodat hij op het vakje past. */
+const naamRegels = (naam: string): string[] => {
+  const w = naam.split(" ");
+  if (naam.length <= 10 || w.length < 2) return [naam];
+  let beste: [string, string] = [naam, ""]; let verschil = Infinity;
+  for (let k = 1; k < w.length; k++) {
+    const a = w.slice(0, k).join(" "), b = w.slice(k).join(" ");
+    const d = Math.abs(a.length - b.length);
+    if (d < verschil) { verschil = d; beste = [a, b]; }
+  }
+  return beste;
+};
 const minderBeweging = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const STIJL = `
@@ -94,7 +106,7 @@ export function LiefdesradTemplate({ inhoud }: { inhoud: Liefdesrad }) {
     return `M0 0 L${x0} ${y0} A88 88 0 ${seg > 180 ? 1 : 0} 1 ${x1} ${y1} Z`;
   };
   const lampen = Array.from({ length: 24 }, (_, i) => ({ i, pos: polair(95, i * 15) }));
-  const emojiGrootte = aantal > 8 ? 17 : aantal > 5 ? 21 : 25;
+  const emojiGrootte = aantal > 8 ? 14 : aantal > 5 ? 17 : 20;
 
   return (
     <div className="space-y-6 text-center">
@@ -148,11 +160,17 @@ export function LiefdesradTemplate({ inhoud }: { inhoud: Liefdesrad }) {
               ))
             )}
             {inhoud.prijzen.map((p, i) => {
-              const [x, y] = polair(aantal === 1 ? 0 : 60, i * seg);
               const wint = fase === "klaar" && winnaar === i;
+              const regels = naamRegels(p.naam);
+              const langste = Math.max(...regels.map((r) => r.length));
+              const dikte = (2 * Math.PI * 24) / aantal; // breedte van het vakje vlak bij het midden
+              const letter = Math.max(4.6, Math.min(8.5, 38 / (langste * 0.6), dikte / (regels.length * 1.2)));
               return (
-                <g key={`e${i}`} transform={`translate(${x} ${y}) rotate(${i * seg})`} style={{ opacity: fase === "klaar" && !wint ? 0.45 : 1, transition: "opacity .6s" }}>
-                  <text className={wint ? "rad-anim rad-mid" : undefined} textAnchor="middle" dominantBaseline="central" fontSize={emojiGrootte} style={wint ? { animation: "rad-pop .9s cubic-bezier(.2,.9,.3,1.2) both" } : undefined}>{p.emoji}</text>
+                <g key={`e${i}`} transform={`rotate(${i * seg})`} style={{ opacity: fase === "klaar" && !wint ? 0.45 : 1, transition: "opacity .6s" }}>
+                  <text className={wint ? "rad-anim rad-mid" : undefined} transform="translate(0 -79)" textAnchor="middle" dominantBaseline="central" fontSize={emojiGrootte} style={wint ? { animation: "rad-pop .9s cubic-bezier(.2,.9,.3,1.2) both" } : undefined}>{p.emoji}</text>
+                  <text transform="translate(0 -41) rotate(-90)" textAnchor="middle" fontSize={letter} fontWeight="700" fill="var(--secondary-foreground)">
+                    {regels.map((r, k) => <tspan key={k} x="0" dy={k === 0 ? `${regels.length === 1 ? 0.35 : -0.25}em` : "1.15em"}>{r}</tspan>)}
+                  </text>
                 </g>
               );
             })}
