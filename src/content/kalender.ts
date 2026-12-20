@@ -164,18 +164,14 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
 
   // ───────────── Dag 9 · Parijs ─────────────
   9: {
-    template: "fotoboek",
-    titel: "Trip naar Parijs",
-    ondertitel: "Een digitaal fotoboek dat je altijd en overal kan bekijken!",
-    // Per pagina een foto toevoegen: haal de // weg en zet het bestand in public/fotos/.
-    // Zonder foto verschijnt een mooi fotovakje.
-    paginas: [
-      { titel: "✏️ Titel pagina 1", tekst: "✏️ Verhaal pagina 1", fotoBeschrijving: "✏️ Beschrijving foto 1" /*, foto: foto("dag-09-1") */ },
-      { titel: "✏️ Titel pagina 2", tekst: "✏️ Verhaal pagina 2", fotoBeschrijving: "✏️ Beschrijving foto 2" /*, foto: foto("dag-09-2") */ },
-      { titel: "✏️ Titel pagina 3", tekst: "✏️ Verhaal pagina 3", fotoBeschrijving: "✏️ Beschrijving foto 3" /*, foto: foto("dag-09-3") */ },
-      { titel: "✏️ Titel pagina 4", tekst: "✏️ Verhaal pagina 4", fotoBeschrijving: "✏️ Beschrijving foto 4" /*, foto: foto("dag-09-4") */ },
-    ],
-  },
+  template: "fotowolk",
+  titel: "Trip naar Parijs",
+  intro: "Een digitaal fotoboek van onze reis naar Parijs ❤️",
+  map: "/fotos/parijs",
+  aantal: 40, // ✏️ hoeveel foto's je hebt gezet
+  // beschrijvingen: { 3: "✏️ Bijschrift bij foto 3" }, // optioneel
+  verhaal: ["✏️ Optioneel: een tekst onder de wolk."],
+},
 
   // ───────────── Dag 10 · Reese's ─────────────
   10: {
