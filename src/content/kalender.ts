@@ -168,6 +168,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   titel: "Onze trip naar Parijs",
   intro: "Een digitaal fotoboek van onze reis naar Parijs ❤️",
   map: "/fotos/Parijs",
+  miniaturen: "/fotos/Parijs/klein",
   bestanden: [
   "IMG_4611.JPEG",
   "IMG_4612.JPEG",
