@@ -75,7 +75,7 @@ export function KraskaartTemplate({ inhoud }: { inhoud: Kraskaart }) {
       <section className="overflow-hidden rounded-2xl border border-accent bg-paper shadow-card">
         <div className="flex items-center justify-between border-b border-accent px-5 py-3 text-primary">
           <Sparkles className="size-4" aria-hidden />
-          <span className="font-script text-2xl">Een gelukje voor jou</span>
+          <span className="font-script text-2xl">Sutibo</span>
           <Heart className="size-4" aria-hidden />
         </div>
         <div className="p-4">
@@ -105,7 +105,7 @@ export function KraskaartTemplate({ inhoud }: { inhoud: Kraskaart }) {
             </>}
           </div>
         </div>
-        <p role="status" className="px-4 pb-4 font-script text-2xl text-primary">{open ? "Helemaal voor jou ♥" : "Met liefde ingepakt"}</p>
+        <p role="status" className="px-4 pb-4 font-script text-2xl text-primary">{open ? "Helemaal voor jou ♥" : "Ik hou van jou ❤️"}</p>
       </section>
       <Button variant="ghost" onClick={() => {
         if (!open) { lastPoint.current = null; setOpen(true); return; }
@@ -115,7 +115,7 @@ export function KraskaartTemplate({ inhoud }: { inhoud: Kraskaart }) {
         setRound((value) => value + 1);
       }}>
         {open ? <RotateCcw aria-hidden /> : <Sparkles aria-hidden />}
-        {open ? "Opnieuw krassen" : "Onthul zonder krassen"}
+        {open ? "Opnieuw krassen" : "Kijken zonder te krassen"}
       </Button>
     </div>
   );
