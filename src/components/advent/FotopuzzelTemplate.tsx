@@ -1,16 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Fotopuzzel } from "@/content/types";
 import { Button } from "@/components/ui/button";
 import { Card, Title } from "./Shell";
 import { Confetti } from "./Confetti";
 import { START_PUZZLE, puzzleSolved, swapPieces } from "./game-logic";
 
-export function FotopuzzelTemplate({ inhoud }: { inhoud: Fotopuzzel }) {
+export function FotopuzzelTemplate({ inhoud, onWin }: { inhoud: Fotopuzzel; onWin?: () => void }) {
   const [pieces, setPieces] = useState([...START_PUZZLE]);
   const [selected, setSelected] = useState<number | null>(null);
   const [moves, setMoves] = useState(0);
   const [preview, setPreview] = useState(false);
   const solved = puzzleSolved(pieces);
+  useEffect(() => { if (solved) onWin?.(); }, [solved, onWin]);
   function choose(index: number) {
     if (selected === null) { setSelected(index); return; }
     if (selected !== index) { setPieces(swapPieces(pieces, selected, index)); setMoves(moves + 1); }

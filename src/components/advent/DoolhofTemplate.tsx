@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import type { Doolhof } from "@/content/types";
 import { Card, Title } from "./Shell";
 import { Confetti } from "./Confetti";
@@ -11,12 +11,13 @@ const TOETSEN: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0],
 };
 
-export function DoolhofTemplate({ inhoud }: { inhoud: Doolhof }) {
+export function DoolhofTemplate({ inhoud, onWin }: { inhoud: Doolhof; onWin?: () => void }) {
   const veld = useMemo(() => parseDoolhof(inhoud.raster), [inhoud.raster]);
   const [positie, setPositie] = useState(veld.start);
   const [stappen, setStappen] = useState(0);
   const [fotoFout, setFotoFout] = useState(false);
   const gewonnen = positie.x === veld.einde.x && positie.y === veld.einde.y;
+  useEffect(() => { if (gewonnen) onWin?.(); }, [gewonnen, onWin]);
 
   function zetStap(dx: number, dy: number) {
     if (gewonnen) return;

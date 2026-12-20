@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Tijdlijn } from "@/content/types";
 import { Card, Title } from "./Shell";
 import { Confetti } from "./Confetti";
 import { tijdlijnKlopt, verplaatsMoment } from "./game-logic";
 
-export function TijdlijnTemplate({ inhoud }: { inhoud: Tijdlijn }) {
+export function TijdlijnTemplate({ inhoud, onWin }: { inhoud: Tijdlijn; onWin?: () => void }) {
   const begin = () => inhoud.momenten.map((_, index) => inhoud.momenten.length - 1 - index);
   const [volgorde, setVolgorde] = useState(begin);
   const [melding, setMelding] = useState("");
   const [klaar, setKlaar] = useState(false);
+  useEffect(() => { if (klaar) onWin?.(); }, [klaar, onWin]);
   function verplaats(index: number, richting: -1 | 1) {
     setVolgorde(v => verplaatsMoment(v, index, richting));
     setMelding("");

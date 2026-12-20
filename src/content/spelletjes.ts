@@ -1,0 +1,141 @@
+import type { CadeauSpelInhoud } from "./types";
+
+/*
+ * ✏️  SPELLETJES BIJ DE CADEAUTJES
+ *
+ * Op de dagen hieronder krijgt ze eerst een spelletje. Pas als ze wint, opent het cadeau.
+ * Het cadeau zelf (tekst, emoji, naam) blijft gewoon staan in kalender.ts: hier staat alleen het spelletje.
+ * Staat een dag niet in deze lijst, dan opent het cadeau meteen. Verwijder een dag hier om het spelletje weg te halen.
+ *
+ *  Dag  2 Kidibul     → memoryspel      Dag 14 Koptelefoon → tijdlijn
+ *  Dag  6 Kidibul     → doolhof         Dag 18 Kidibul     → quiz
+ *  Dag 12 Kidibul     → fotopuzzel      Dag 20 Reese's     → memoryspel
+ *                                       Dag 24 Horloge     → quiz
+ *
+ * Moet het een ander soort spel zijn? Alle spellen uit de templates kunnen: spel (quiz), memoryspel, doolhof, fotopuzzel, tijdlijn.
+ */
+export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
+  // ───────────── Dag 2 · Kidibul ─────────────
+  2: {
+    template: "memoryspel",
+    titel: "Vind de paren",
+    intro: "Draai twee kaartjes om en vind alle paren. Dan mag je het cadeau openen.",
+    paren: [
+      { emoji: "🍎", naam: "Appel" },
+      { emoji: "🍓", naam: "Aardbei" },
+      { emoji: "🥤", naam: "Drankje" },
+      { emoji: "❤️", naam: "Wij twee" },
+    ],
+    beloning: "Alle paren gevonden. Je hebt het verdiend!",
+  },
+
+  // ───────────── Dag 6 · Kidibul ─────────────
+  6: {
+    template: "doolhof",
+    titel: "Vind de uitgang",
+    intro: "Help het hartje door het doolhof. Tik op de pijltjes of gebruik de pijltjestoetsen.",
+    // # = muur, . = pad, S = start, E = einde
+    raster: [
+      "S#.....",
+      ".#.###.",
+      ".#...#.",
+      ".###.#.",
+      "...#.#.",
+      "##.#.#.",
+      ".....#E",
+    ],
+    winnaar: "Uitgang gevonden!",
+  },
+
+  // ───────────── Dag 12 · Kidibul ─────────────
+  12: {
+    template: "fotopuzzel",
+    titel: "Leg de foto weer samen",
+    intro: "Tik op twee stukjes om ze te verwisselen. Maak de foto compleet om je cadeau te verdienen.",
+    foto: "/fotos/dag-12.jpg", // ✏️ zet je eigen foto in public/fotos/ met deze naam
+    fotoBeschrijving: "✏️ Beschrijf de foto",
+    boodschap: "Puzzel gelukt!",
+  },
+
+  // ───────────── Dag 14 · Gerepareerde koptelefoon ─────────────
+  14: {
+    template: "tijdlijn",
+    titel: "Repareer de koptelefoon",
+    intro: "Zet de stappen van de reparatie in de juiste volgorde. Dan klinkt de muziek weer.",
+    // ✏️ Pas de stappen aan zodat ze kloppen met hoe jij hem echt hebt gerepareerd. Zet ze in de ECHTE volgorde, de pagina husselt ze zelf.
+    momenten: [
+      { emoji: "🔇", titel: "Het geluid valt weg", toelichting: "✏️ Wat ging er mis?" },
+      { emoji: "🪛", titel: "Alles wordt uit elkaar geschroefd", toelichting: "✏️ Wat kwam je tegen?" },
+      { emoji: "🔍", titel: "De oorzaak wordt gevonden", toelichting: "✏️ Wat was het probleem?" },
+      { emoji: "🛠️", titel: "De reparatie", toelichting: "✏️ Wat heb je gedaan?" },
+      { emoji: "🎶", titel: "De eerste noten klinken weer", toelichting: "✏️ Hoe voelde dat?" },
+    ],
+    beloning: "Gerepareerd! Alles staat weer op zijn plek.",
+  },
+
+  // ───────────── Dag 18 · Kidibul ─────────────
+  18: {
+    template: "spel",
+    titel: "Hoe goed ken je me?",
+    intro: "Beantwoord alle vragen juist om je cadeau te verdienen. Je mag het zo vaak proberen als je wilt.",
+    vragen: [
+      {
+        vraag: "✏️ Vraag 1",
+        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        juisteAntwoord: 0, // 0 = eerste optie, 1 = tweede, 2 = derde
+      },
+      {
+        vraag: "✏️ Vraag 2",
+        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        juisteAntwoord: 1,
+      },
+      {
+        vraag: "✏️ Vraag 3",
+        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        juisteAntwoord: 2,
+      },
+    ],
+    beloning: "Alles juist!",
+  },
+
+  // ───────────── Dag 20 · Reese's ─────────────
+  20: {
+    template: "memoryspel",
+    titel: "Pindakaas en chocolade",
+    intro: "Vind alle paren om je zoete verrassing te verdienen.",
+    paren: [
+      { emoji: "🍫", naam: "Chocolade" },
+      { emoji: "🥜", naam: "Pindakaas" },
+      { emoji: "🧡", naam: "Oranje" },
+      { emoji: "😋", naam: "Smullen" },
+      { emoji: "🤤", naam: "Watertanden" },
+      { emoji: "❤️", naam: "Samen" },
+    ],
+    beloning: "Alle paren gevonden!",
+  },
+
+  // ───────────── Dag 24 · Gouden parelhorloge ─────────────
+  24: {
+    template: "spel",
+    titel: "Hoe goed kennen we onze tijd samen?",
+    intro: "Beantwoord alle vragen juist om je cadeau te openen.",
+    vragen: [
+      {
+        vraag: "✏️ Vraag 1 over jullie tijd samen",
+        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        juisteAntwoord: 0,
+      },
+      {
+        vraag: "✏️ Vraag 2",
+        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        juisteAntwoord: 1,
+      },
+      {
+        vraag: "✏️ Vraag 3",
+        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        juisteAntwoord: 2,
+      },
+    ],
+    beloning: "Alles juist! Het is tijd voor je cadeau.",
+  },
+};

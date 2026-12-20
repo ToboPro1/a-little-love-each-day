@@ -1,15 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Memoryspel } from "@/content/types";
 import { Card, Title } from "./Shell";
 import { Confetti } from "./Confetti";
 import { EMPTY_MEMORY, flipMemory, memoryDeck, type MemoryState } from "./memory-logic";
 
-export function MemoryspelTemplate({ inhoud }: { inhoud: Memoryspel }) {
+export function MemoryspelTemplate({ inhoud, onWin }: { inhoud: Memoryspel; onWin?: () => void }) {
   const [deck, setDeck] = useState<number[]>([]);
   const [spel, setSpel] = useState<MemoryState>(EMPTY_MEMORY);
   const gestart = deck.length > 0;
   const klaar = gestart && spel.gevonden.length === inhoud.paren.length;
   const mis = spel.open.length === 2;
+  useEffect(() => { if (klaar) onWin?.(); }, [klaar, onWin]);
 
   function start() {
     setDeck(memoryDeck(inhoud.paren.length));

@@ -20,6 +20,8 @@ import { JijOfIkTemplate } from "./JijOfIkTemplate";
 
 import { TijdlijnTemplate } from "./TijdlijnTemplate";
 import { FotowolkTemplate } from "./FotowolkTemplate";
+import { CadeauSpelTemplate } from "./CadeauSpelTemplate";
+import { spelletjes } from "@/content/spelletjes";
 
 const LABELS: Record<DagInhoud["template"], string> = {
   herinnering: "Herinnering", cadeau: "Cadeau", spel: "Spelletje", muziek: "Muziek", brief: "Brief", kraskaart: "Kraskaart",
@@ -43,7 +45,7 @@ export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | un
     <DayShell dag={dag} label={LABELS[inhoud.template]}>
       {inhoud.template === "herinnering" && <HerinneringTemplate inhoud={inhoud} />}
       {inhoud.template === "fotowolk" && <FotowolkTemplate inhoud={inhoud} />}
-      {inhoud.template === "cadeau" && <CadeauTemplate inhoud={inhoud} />}
+      {inhoud.template === "cadeau" && (spelletjes[dag] ? <CadeauSpelTemplate cadeau={inhoud} spel={spelletjes[dag]} /> : <CadeauTemplate inhoud={inhoud} />)}
       {inhoud.template === "spel" && <SpelTemplate inhoud={inhoud} />}
       {inhoud.template === "muziek" && <MuziekTemplate inhoud={inhoud} />}
       {inhoud.template === "brief" && <BriefTemplate inhoud={inhoud} />}

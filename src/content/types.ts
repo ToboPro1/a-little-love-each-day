@@ -184,4 +184,7 @@ export type Fotowolk = {
   verhaal?: string[];
 };
 
+/** Een spelletje dat ze moet winnen om een cadeau te openen (zie src/content/spelletjes.ts). */
+export type CadeauSpelInhoud = Spel | Memoryspel | Doolhof | Fotopuzzel | Tijdlijn;
+
 export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn | Fotowolk;

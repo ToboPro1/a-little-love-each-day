@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Spel } from "@/content/types";
 import { Card, Title } from "./Shell";
 import { Confetti } from "./Confetti";
 
-export function SpelTemplate({ inhoud }: { inhoud: Spel }) {
+export function SpelTemplate({ inhoud, onWin }: { inhoud: Spel; onWin?: () => void }) {
   const [index, setIndex] = useState(0);
   const [gekozen, setGekozen] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const klaar = index >= inhoud.vragen.length;
   const vraag = inhoud.vragen[index];
+  const alles = klaar && score === inhoud.vragen.length;
+  useEffect(() => { if (alles) onWin?.(); }, [alles, onWin]);
 
   function kies(i: number) {
     if (gekozen !== null || !vraag) return;
@@ -24,18 +26,17 @@ export function SpelTemplate({ inhoud }: { inhoud: Spel }) {
   }
 
   if (klaar) {
-    const alles = score === inhoud.vragen.length;
     return (
       <div className="space-y-6">
         {alles && <Confetti />}
         <Card className="animate-pop-in text-center">
-          <p className="font-script text-2xl text-primary">{alles ? "Perfect!" : "Bijna alles juist!"}</p>
+          <p className="font-script text-2xl text-primary">{alles ? "Perfect!" : "Bijna!"}</p>
           <h2 className="mb-3 text-3xl font-semibold">{score} van de {inhoud.vragen.length} goed</h2>
           {alles ? (
             <p className="text-lg leading-relaxed">{inhoud.beloning}</p>
           ) : (
             <>
-              <p className="mb-5 text-muted-foreground">Wil je het nog eens proberen?</p>
+              <p className="mb-5 text-muted-foreground">Alles goed voor je beloning. Probeer het nog eens?</p>
               <button type="button" onClick={opnieuw} className="rounded-full bg-gradient-primary px-6 py-3 font-bold text-primary-foreground shadow-soft active:scale-95">Opnieuw</button>
             </>
           )}
@@ -72,7 +73,7 @@ export function SpelTemplate({ inhoud }: { inhoud: Spel }) {
         </div>
         {gekozen !== null && (
           <div className="mt-5 animate-fade-rise text-center">
-            <p className="mb-1 font-script text-2xl text-primary">{gekozen === vraag.juisteAntwoord ? "Correct! ♥" : "Dat is jammer genoeg fout"}</p>
+            <p className="mb-1 font-script text-2xl text-primary">{gekozen === vraag.juisteAntwoord ? "Goed zo! ♥" : "Oei, net niet!"}</p>
             {vraag.uitleg && <p className="mb-4 text-muted-foreground">{vraag.uitleg}</p>}
             <button type="button" onClick={volgende} className="mt-2 rounded-full bg-gradient-primary px-6 py-3 font-bold text-primary-foreground shadow-soft active:scale-95">
               {index + 1 < inhoud.vragen.length ? "Volgende vraag" : "Bekijk resultaat"}
