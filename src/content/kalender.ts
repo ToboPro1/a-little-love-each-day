@@ -165,9 +165,9 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 9 · Parijs ─────────────
   9: {
   template: "fotowolk",
-  titel: "Ons Parijs",
+  titel: "Onze trip naar Parijs",
   intro: "Een digitaal fotoboek van onze reis naar Parijs ❤️",
-  map: "/fotos/parijs",
+  map: "/fotos/Parijs",
   bestanden: [
   "IMG_4611.JPEG",
   "IMG_4612.JPEG",
