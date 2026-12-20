@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { codeMatches, puzzleSolved, START_PUZZLE, swapPieces, wheelRotation } from "@/components/advent/game-logic";
 import { vind } from "./vind";
+import type { Fotoboek } from "@/content/types";
 import { SpeurtochtTemplate } from "@/components/advent/SpeurtochtTemplate";
 import { FotoboekTemplate } from "@/components/advent/FotoboekTemplate";
 import { LiefdesradTemplate } from "@/components/advent/LiefdesradTemplate";
@@ -91,8 +92,10 @@ describe("Interactive calendar rules", () => {
     } finally { vi.useRealTimers(); }
   });
   it("bounds photo-book navigation and resets on closing", () => {
-    const inhoud = vind("fotoboek");
-    if (inhoud?.template !== "fotoboek") throw Error("Missing album");
+    const inhoud: Fotoboek = {
+      template: "fotoboek", titel: "Ons album", ondertitel: "Herinneringen",
+      paginas: [1, 2, 3, 4].map((n) => ({ titel: `Pagina ${n}`, tekst: `Tekst ${n}`, fotoBeschrijving: `Foto ${n}` })),
+    };
     render(<FotoboekTemplate inhoud={inhoud} />);
     fireEvent.click(screen.getByRole("button", { name: "Open ons fotoboek" }));
     expect(screen.getByRole("button", { name: "Vorige pagina" })).toBeDisabled();

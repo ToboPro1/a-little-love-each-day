@@ -164,4 +164,20 @@ export type Tijdlijn = {
   beloning: string;
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn;
+export type Fotowolk = {
+  template: "fotowolk";
+  titel: string;
+  intro: string;
+  /** Map met de foto's, bv. "/fotos/parijs". De foto's heten 1.jpg, 2.jpg, 3.jpg, … */
+  map: string;
+  /** Hoeveel foto's er zijn (1 t.e.m. aantal). */
+  aantal: number;
+  /** Bestandsextensie, standaard "jpg". */
+  extensie?: string;
+  /** Optioneel: een bijschrift per fotonummer, bv. { 3: "Eiffeltoren bij zonsondergang" }. */
+  beschrijvingen?: Record<number, string>;
+  /** Optioneel: een tekst onder de wolk. */
+  verhaal?: string[];
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn | Fotowolk;
