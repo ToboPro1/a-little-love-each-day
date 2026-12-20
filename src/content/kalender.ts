@@ -128,7 +128,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 7 · Wandeling in Mol ─────────────
   7: {
     template: "doolhof",
-    titel: "Volg je hart door Mol",
+    titel: "Doolhof door Mol",
     intro: "Ga met het hartje naar het cadeautje.",
     // # = muur, . = pad, S = start, E = einde. Pas het patroon gerust aan.
     raster: [
@@ -141,10 +141,12 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "......E",
     ],
     winnaar: [
-      "Dit doolhof was waarschijnlijk makkelijker dan een parkeerplaats vinden 😉",
-      "Ondanks dat stressmomentje, vond ik de wandeling van Mol een van mijn favoriete herinneringen van dit jaar.",
+      "Dit doolhof was waarschijnlijk makkelijker dan een parkeerplaats vinden 😉 ",
+      "Ondanks dat stressmomentje, vond ik de wandeling van Mol een van mijn favoriete herinneringen van dit jaar. ",
       "Ik hou van jou liefie ❤️",
     ],
+    foto: foto("dag-07"),
+    fotoBeschrijving: "Onze wandeling in Mol",
   },
 
   // ───────────── Dag 8 · Peelerz-adventskalender ─────────────
