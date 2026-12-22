@@ -47,18 +47,9 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
     winnaar: "Uitgang gevonden!",
   },
 
-  // ───────────── Dag 12 · Kidibul ─────────────
-  12: {
-    template: "fotopuzzel",
-    titel: "Leg de foto weer samen",
-    intro: "Tik op twee stukjes om ze te verwisselen. Maak de foto compleet om je cadeau te verdienen.",
-    foto: "/fotos/dag-12.jpg", // ✏️ zet je eigen foto in public/fotos/ met deze naam
-    fotoBeschrijving: "✏️ Beschrijf de foto",
-    boodschap: "Puzzel gelukt!",
-  },
 
-  // ───────────── Dag 14 · Gerepareerde koptelefoon ─────────────
-  14: {
+  // ───────────── Dag 12 · Gerepareerde koptelefoon ─────────────
+  12: {
     template: "tijdlijn",
     titel: "Repareer de koptelefoon",
     intro: "Zet de stappen van de reparatie in de juiste volgorde. Dan klinkt de muziek weer.",
@@ -73,8 +64,17 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
     beloning: "Gerepareerd! Alles staat weer op zijn plek.",
   },
 
-  // ───────────── Dag 18 · Kidibul ─────────────
-  18: {
+   // ───────────── Dag 14 · Kidibul ─────────────
+  14: {
+    template: "fotopuzzel",
+    titel: "Leg de foto weer samen",
+    intro: "Tik op twee stukjes om ze te verwisselen. Maak de foto compleet om je cadeau te verdienen.",
+    foto: "/fotos/dag-12.jpg", // ✏️ zet je eigen foto in public/fotos/ met deze naam
+    fotoBeschrijving: "✏️ Beschrijf de foto",
+    boodschap: "Puzzel gelukt!",
+  },
+  // ───────────── Dag 22 · Kidibul ─────────────
+  22: {
     template: "spel",
     titel: "Hoe goed ken je me?",
     intro: "Beantwoord alle vragen juist om je cadeau te verdienen. Je mag het zo vaak proberen als je wilt.",
@@ -98,8 +98,8 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
     beloning: "Alles juist!",
   },
 
-  // ───────────── Dag 20 · Reese's ─────────────
-  20: {
+  // ───────────── Dag 24 · Reese's ─────────────
+  24: {
     template: "memoryspel",
     titel: "Pindakaas en chocolade",
     intro: "Vind alle paren om je zoete verrassing te verdienen.",
@@ -114,8 +114,8 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
     beloning: "Alle paren gevonden!",
   },
 
-  // ───────────── Dag 24 · Gouden parelhorloge ─────────────
-  24: {
+  // ───────────── Dag 25 · Gouden parelhorloge ─────────────
+  25: {
     template: "spel",
     titel: "Hoe goed kennen we onze tijd samen?",
     intro: "Beantwoord alle vragen juist om je cadeau te openen.",
