@@ -113,16 +113,17 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     beloning: "Proficiat! Alles is juist! Dit is een van mijn favoriete momenten met jou van het afgelopen jaar 😊 Ik ben heel dankbaar dat ik het samen met jou mocht presenteren en ik vond het echt een geweldige avond ❤️",
   },
 
-  // ───────────── Dag 6 · Kidibul ─────────────
+  // ───────────── Dag 6 · Peelerz ─────────────
   6: {
-    template: "cadeau",
-    titel: "Dorst gekregen?",
-    intro: "Wat zou er deze keer in het cadeautje zitten? 😉",
-    cadeau: {
-      emoji: "🥤",
-      naam: "Nog een Kidibul appel-aardbei!",
-      beschrijving: "Op 1 been kunt ge nie staan he 🤷",
-    },
+    template: "deuren",
+    titel: "Pick-a-door",
+    intro: "Kies een deur en kijk welk cadeautje je krijgt. Je mag zo vaak proberen als je wilt.",
+    juisteDeur: 1, // 0, 1 of 2: de deur met het echte cadeau
+    deuren: [
+      { emoji: "🧦", titel: "Je kous die je voor de zoveelste keer bij mij bent vergeten", beschrijving: "Alsjeblieft." },
+      { emoji: "🍬", titel: "Een adventkalender?!", beschrijving: "Doe je pakje maar open..." },
+      { emoji: "🧸", titel: "Een heel dikke knuffel", beschrijving: "Van Shimomo" },
+    ],
   },
 
   // ───────────── Dag 7 · Wandeling in Mol ─────────────
@@ -149,17 +150,16 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     fotoBeschrijving: "Onze wandeling in Mol",
   },
 
-  // ───────────── Dag 8 · Peelerz-adventskalender ─────────────
+  // ───────────── Dag 8 · Kidibul ─────────────
   8: {
-    template: "deuren",
-    titel: "Pick-a-door",
-    intro: "Kies een deur en kijk welk cadeautje je krijgt. Je mag zo vaak proberen als je wilt.",
-    juisteDeur: 1, // 0, 1 of 2: de deur met het echte cadeau
-    deuren: [
-      { emoji: "🧦", titel: "Je kous die je voor de zoveelste keer bij mij bent vergeten", beschrijving: "Alsjeblieft." },
-      { emoji: "🍬", titel: "Een adventkalender?!", beschrijving: "Doe je pakje maar open..." },
-      { emoji: "🧸", titel: "Een heel dikke knuffel", beschrijving: "Van Shimomo" },
-    ],
+    template: "cadeau",
+    titel: "Dorst gekregen?",
+    intro: "Wat zou er deze keer in het cadeautje zitten? 😉",
+    cadeau: {
+      emoji: "🥤",
+      naam: "Nog een Kidibul appel-aardbei!",
+      beschrijving: "Op 1 been kunt ge nie staan he 🤷",
+    },
   },
 
   // ───────────── Dag 9 · Parijs ─────────────
@@ -282,18 +282,17 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     beloning: "✏️ Alle paren gevonden! Schrijf hier je mooiste herinnering aan de Experience Factory.",
   },
 
-  // ───────────── Dag 12 · Kidibul ─────────────
+// ───────────── Dag 12 · Gerepareerde koptelefoon ─────────────
   12: {
-    template: "cadeau",
-    titel: "Proost op ons",
-    intro: "Tik op het cadeau voor een frisse verrassing.",
-    cadeau: {
-      emoji: "🧃",
-      naam: "Kidibul appel-aardbei",
-      beschrijving: "Je favoriete drankje, gewoon omdat je het verdient.",
+    template: "kraskaart",
+    titel: "Its your lucky day!",
+    intro: "Krassen maar...",
+    verrassing: {
+      emoji: "🎵",
+      titel: "Je hebt er lang op gewacht...",
+      beschrijving: "Open je cadeautje...",
     },
   },
-
   // ───────────── Dag 13 · Mechelen ─────────────
   13: {
     template: "speurtocht",
@@ -309,16 +308,16 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Ik vond het verrassingstripje naar Mechelen onverwacht en heel leuk. Hopelijk gaan we ooit nog terug om samen de top van de toren te beklimmen 😉",
     ],
   },
-
-  // ───────────── Dag 14 · Gerepareerde koptelefoon ─────────────
+  
+  // ───────────── Dag 14 · Kidibul ─────────────
   14: {
-    template: "kraskaart",
-    titel: "Its your lucky day!",
-    intro: "Krassen maar...",
-    verrassing: {
-      emoji: "🎵",
-      titel: "Je hebt er lang op gewacht...",
-      beschrijving: "Open je cadeautje...",
+    template: "cadeau",
+    titel: "Proost op ons",
+    intro: "Tik op het cadeau voor een frisse verrassing.",
+    cadeau: {
+      emoji: "🧃",
+      naam: "Kidibul appel-aardbei",
+      beschrijving: "Je favoriete drankje, gewoon omdat je het verdient.",
     },
   },
 
@@ -334,84 +333,8 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "✏️ Tweede alinea.",
     ],
   },
-
-  // ───────────── Dag 16 · Reese's ─────────────
-  16: {
-    template: "kraskaart",
-    titel: "Its !",
-    intro: "Onder dit laagje zit iets zoets.",
-    verrassing: {
-      emoji: "🍫",
-      titel: "Nog meer Reese’s Cups",
-      beschrijving: "Want je kunt nooit genoeg pindakaas en chocolade hebben.",
-    },
-  },
-
-  // ───────────── Dag 17 · Afstuderen ─────────────
-  17: {
-    template: "tijdlijn",
-    titel: "Onze weg naar het diploma",
-    intro: "✏️ Zet de vijf momenten van vroeger naar later met de pijltjes.",
-    // Zet de momenten hieronder in de ECHTE chronologische volgorde. De pagina husselt ze zelf.
-    momenten: [
-      { emoji: "📚", titel: "✏️ Moment 1", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "😅", titel: "✏️ Moment 2", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "📝", titel: "✏️ Moment 3", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "🎓", titel: "✏️ Moment 4", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "🥂", titel: "✏️ Moment 5", toelichting: "✏️ Wat gebeurde er?" },
-    ],
-    beloning: "✏️ Alles op zijn plek. Wat je haar wilt zeggen over jullie diploma's.",
-  },
-
-  // ───────────── Dag 18 · Kidibul ─────────────
-  18: {
-    template: "cadeau",
-    titel: "Nog eentje, want het kan",
-    intro: "Tik op het cadeau, je weet ondertussen wat er komt.",
-    cadeau: {
-      emoji: "🥤",
-      naam: "Kidibul appel-aardbei",
-      beschrijving: "Het laatste blikje van de reeks. Maak er een feestje van!",
-    },
-  },
-
-  // ───────────── Dag 19 · Halloween Star Wars-cosplay ─────────────
-  19: {
-    template: "fotopuzzel",
-    titel: "Halloween-puzzel",
-    intro: "Tik op twee stukjes om ze te verwisselen en breng Anakin en Luke tot leven!",
-    foto: foto("dag-19"),
-    fotoBeschrijving: "Star Wars Padel",
-    boodschap: "Ik vond het verkleden en padellen met Halloween heel leuk met jou 🥰",
-  },
-
-  // ───────────── Dag 20 · Reese's ─────────────
-  20: {
-    template: "cadeau",
-    titel: "Een zoete verrassing",
-    intro: "Tik op het cadeau voor een klein moment van pure gelukzaligheid.",
-    cadeau: {
-      emoji: "🍫",
-      naam: "Reese’s Cups",
-      beschrijving: "De laatste lading. Delen mag, maar niet moet.",
-    },
-  },
-
-  // ───────────── Dag 21 · Theater ─────────────
-  21: {
-    template: "herinnering",
-    titel: "Samen toneel spelen",
-    datum: "Oktober - ...",
-    foto: foto("dag-21"),
-    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
-    verhaal: [
-      "Ik vind het echt geweldig om samen met jou toneel te kunnen spelen ☺️",
-      "Ik kijk al uit naar de voorstellingen!",
-    ],
-  },
-
-  // ───────────── Dag 22 · Keizertamarin-adoptie ─────────────
-    22: {
+// ───────────── Dag 16 · Keizertamarin-adoptie ─────────────
+    16: {
     template: "adoptie",
     titel: "Een officiële mededeling",
     intro: `Er is een vertrouwelijk dossier op naam van Goossens Romy geregistreerd. Alleen de geadresseerde mag het openen.`,
@@ -438,6 +361,83 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     afsluiting: "Officieel goedgekeurd",
   },
 
+  // ───────────── Dag 17 · Kermis ─────────────
+  17: {
+    template: "tijdlijn",
+    titel: "Piplup op de kermis",
+    intro: "✏️ Zet de vijf momenten van vroeger naar later met de pijltjes.",
+    // Zet de momenten hieronder in de ECHTE chronologische volgorde. De pagina husselt ze zelf.
+    momenten: [
+      { emoji: "📚", titel: "✏️ Moment 1", toelichting: "✏️ Wat gebeurde er?" },
+      { emoji: "😅", titel: "✏️ Moment 2", toelichting: "✏️ Wat gebeurde er?" },
+      { emoji: "📝", titel: "✏️ Moment 3", toelichting: "✏️ Wat gebeurde er?" },
+      { emoji: "🎓", titel: "✏️ Moment 4", toelichting: "✏️ Wat gebeurde er?" },
+      { emoji: "🥂", titel: "✏️ Moment 5", toelichting: "✏️ Wat gebeurde er?" },
+    ],
+    beloning: "✏️ Alles op zijn plek. Wat je haar wilt zeggen over jullie diploma's.",
+  },
+
+// ───────────── Dag 18 · Reese's ─────────────
+  18: {
+    template: "kraskaart",
+    titel: "Its !",
+    intro: "Onder dit laagje zit iets zoets.",
+    verrassing: {
+      emoji: "🍫",
+      titel: "Nog meer Reese’s Cups",
+      beschrijving: "Want je kunt nooit genoeg pindakaas en chocolade hebben.",
+    },
+  },
+  // ───────────── Dag 19 · Halloween Star Wars-cosplay ─────────────
+  19: {
+    template: "fotopuzzel",
+    titel: "Halloween-puzzel",
+    intro: "Tik op twee stukjes om ze te verwisselen en breng Anakin en Luke tot leven!",
+    foto: foto("dag-19"),
+    fotoBeschrijving: "Star Wars Padel",
+    boodschap: "Ik vond het verkleden en padellen met Halloween heel leuk met jou 🥰",
+  },
+
+ 
+// ───────────── Dag 20 · Verrassingsdate ─────────────
+  20: {
+    template: "brief",
+    titel: "Een uitnodiging voor jou",
+    aanhef: "Lieve schat,",
+    alineas: [
+      "✏️ Eerste alinea: je laatste woorden bij de kalender.",
+      "✏️ Tweede alinea: de uitnodiging, met alleen hints (datum, uur, 'kom met honger', 'trek iets gezelligs aan').",
+    ],
+    afsluiting: "Voor altijd de jouwe,",
+    afzender: "Tibo",
+  },
+};
+
+  // ───────────── Dag 21 · Toneel ─────────────
+  21: {
+    template: "herinnering",
+    titel: "Samen toneel spelen",
+    datum: "Oktober - ...",
+    foto: foto("dag-21"),
+    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    verhaal: [
+      "Ik vind het echt geweldig om samen met jou toneel te kunnen spelen ☺️",
+      "Ik kijk al uit naar de voorstellingen!",
+    ],
+  },
+ 
+    // ───────────── Dag 22 · Kidibul ─────────────
+  22: {
+    template: "cadeau",
+    titel: "Nog eentje, want het kan",
+    intro: "Tik op het cadeau, je weet ondertussen wat er komt.",
+    cadeau: {
+      emoji: "🥤",
+      naam: "Kidibul appel-aardbei",
+      beschrijving: "Het laatste blikje van de reeks. Maak er een feestje van!",
+    },
+  },
+
   // ───────────── Dag 23 · Winterland Hasselt ─────────────
   23: {
     template: "herinnering",
@@ -451,9 +451,19 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Ik ben benieuwd welke momenten jij het leukst vond dit jaar!",
     ],
   },
-
-  // ───────────── Dag 24 · Gouden parelhorloge ─────────────
+ // ───────────── Dag 24 · Reese's ─────────────
   24: {
+    template: "cadeau",
+    titel: "Een zoete verrassing",
+    intro: "Tik op het cadeau voor een klein moment van pure gelukzaligheid.",
+    cadeau: {
+      emoji: "🍫",
+      naam: "Reese’s Cups",
+      beschrijving: "De laatste lading. Delen mag, maar niet moet.",
+    },
+  },
+  // ───────────── Dag 25 · Gouden parelhorloge ─────────────
+  25: {
     template: "cadeau",
     titel: "Een klein stukje tijd, voor jou",
     intro: "Tik op het cadeau. Dit is er eentje om te bewaren.",
@@ -463,18 +473,3 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       beschrijving: "✏️ Jouw persoonlijke boodschap bij het horloge.",
     },
   },
-
-  // ───────────── Dag 25 · Verrassingsdate ─────────────
-  // ⚠️ Zet het woord "fondue" NERGENS op de pagina. Alleen hints.
-  25: {
-    template: "brief",
-    titel: "Een uitnodiging voor jou",
-    aanhef: "Lieve schat,",
-    alineas: [
-      "✏️ Eerste alinea: je laatste woorden bij de kalender.",
-      "✏️ Tweede alinea: de uitnodiging, met alleen hints (datum, uur, 'kom met honger', 'trek iets gezelligs aan').",
-    ],
-    afsluiting: "Voor altijd de jouwe,",
-    afzender: "Tibo",
-  },
-};
