@@ -29,8 +29,8 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
     beloning: "Alle paren gevonden. Je hebt het verdiend!",
   },
 
-  // ───────────── Dag 6 · Kidibul ─────────────
-  6: {
+  // ───────────── Dag 8 · Kidibul ─────────────
+  8: {
     template: "doolhof",
     titel: "Vind de uitgang",
     intro: "Help het hartje door het doolhof. Tik op de pijltjes of gebruik de pijltjestoetsen.",
