@@ -411,7 +411,6 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     afsluiting: "Voor altijd de jouwe,",
     afzender: "Tibo",
   },
-},
 
   // ───────────── Dag 21 · Toneel ─────────────
   21: {
@@ -471,5 +470,6 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       emoji: "⌚",
       naam: "Een gouden parelhorloge",
       beschrijving: "✏️ Jouw persoonlijke boodschap bij het horloge.",
+    },
     },
   };
