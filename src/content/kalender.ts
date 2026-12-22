@@ -53,9 +53,9 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Rarara, wat zit er in het cadeautje?",
     intro: "Klik op het cadeautje om het open te maken!",
     cadeau: {
-      emoji: "🧃",
-      naam: "Een blikje Kidibul appel-aardbei",
-      beschrijving: "Misschien niet de lekkerste smaak, maar geniet ervan 😉",
+      emoji: "🎁",
+      naam: "Maak je cadeautje open",
+      beschrijving: "En ontdek wat erin zit...",
     },
   },
 
@@ -156,9 +156,9 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Dorst gekregen?",
     intro: "Wat zou er deze keer in het cadeautje zitten? 😉",
     cadeau: {
-      emoji: "🥤",
-      naam: "Nog een Kidibul appel-aardbei!",
-      beschrijving: "Op 1 been kunt ge nie staan he 🤷",
+      emoji: "🎁",
+      naam: "Open je cadeautje...",
+      beschrijving: "Tip: Op 1 been kunt ge nie staan he 🤷",
     },
   },
 
@@ -315,22 +315,23 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Proost op ons",
     intro: "Tik op het cadeau voor een frisse verrassing.",
     cadeau: {
-      emoji: "🧃",
-      naam: "Kidibul appel-aardbei",
-      beschrijving: "Je favoriete drankje, gewoon omdat je het verdient.",
+      emoji: "🎁",
+      naam: "Wat zou er in je cadeautje zitten?",
+      beschrijving: "Er is maar 1 manier om daar achter te komen...",
     },
   },
 
   // ───────────── Dag 15 · Reggae Geel ─────────────
   15: {
-    template: "muziek",
+    template: "herinnering",
     titel: "Reggae Geel",
-    nummer: "✏️ Titel van het nummer",
-    artiest: "✏️ Artiest",
-    spotifyLink: "", // ✏️ Plak hier de Spotify-link van het nummer
-    boodschap: [
-      "✏️ Eerste alinea over jullie dag op Reggae Geel.",
-      "✏️ Tweede alinea.",
+    datum: "1 augustus 2026",
+    foto: foto("dag-15"),
+    fotoBeschrijving: "Zatlap op de reggae",
+    verhaal: [
+      "Ik vond dit jaar op de reggae weer heel plezant!",
+      "Samen op stap gaan en buiten kamperen, hopelijk wordt het volgend jaar weer zo leuk!",
+      "Ik hou van jou ❤️",
     ],
   },
 // ───────────── Dag 16 · Keizertamarin-adoptie ─────────────
@@ -402,14 +403,14 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
 // ───────────── Dag 20 · Verrassingsdate ─────────────
   20: {
     template: "brief",
-    titel: "Een uitnodiging voor jou",
-    aanhef: "Lieve schat,",
+    titel: "Een uitnodiging voor valentijn",
+    aanhef: "Liefste Romy,",
     alineas: [
-      "✏️ Eerste alinea: je laatste woorden bij de kalender.",
-      "✏️ Tweede alinea: de uitnodiging, met alleen hints (datum, uur, 'kom met honger', 'trek iets gezelligs aan').",
+      "Noteer 14 februari zeker in je agenda...",
+      "En zorg ervoor dat je honger hebt 😉",
     ],
-    afsluiting: "Voor altijd de jouwe,",
-    afzender: "Tibo",
+    afsluiting: "Met veel kusjes",
+    afzender: "Shimomo",
   },
 
   // ───────────── Dag 21 · Toneel ─────────────
@@ -431,9 +432,9 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Nog eentje, want het kan",
     intro: "Tik op het cadeau, je weet ondertussen wat er komt.",
     cadeau: {
-      emoji: "🥤",
-      naam: "Kidibul appel-aardbei",
-      beschrijving: "Het laatste blikje van de reeks. Maak er een feestje van!",
+      emoji: "🎁",
+      naam: "Wat zou er in je cadeau zitten?",
+      beschrijving: "Tip: het is niet de lekkerste smaak...",
     },
   },
 
@@ -445,7 +446,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     foto: foto("dag-23"),
     fotoBeschrijving: "Lekkere kaas met brood",
     verhaal: [
-      "Dit is mijn laatste favoriete moment van het jaar met jou 🥰",
+      "Dit is mijn laatste favoriete moment van het jaar met jou ❤️ Ik hoop dat we er volgend jaar terug veel mogen beleven 🥰",
       "Het was niet makkelijk om maar 12 momenten te kiezen want ieder moment met jou is geweldig 😉",
       "Ik ben benieuwd welke momenten jij het leukst vond dit jaar!",
     ],
@@ -467,9 +468,9 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Een klein stukje tijd, voor jou",
     intro: "Tik op het cadeau. Dit is er eentje om te bewaren.",
     cadeau: {
-      emoji: "⌚",
-      naam: "Een gouden parelhorloge",
-      beschrijving: "✏️ Jouw persoonlijke boodschap bij het horloge.",
+      emoji: "🎁",
+      naam: "Dit had je niet verwacht he? 😉",
+      beschrijving: "Doe je allerlaatste cadeautje maar open...",
     },
     },
   };
