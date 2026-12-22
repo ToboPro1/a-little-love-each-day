@@ -441,13 +441,14 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   // ───────────── Dag 23 · Winterland Hasselt ─────────────
   23: {
     template: "herinnering",
-    titel: "✏️ Titel, bv. Winterland met jou",
-    datum: "✏️ Datum",
+    titel: "Winterland Hasselt",
+    datum: "22-12-2026",
     foto: foto("dag-23"),
-    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    fotoBeschrijving: "Lekkere kaas met brood",
     verhaal: [
-      "✏️ Eerste alinea over Winterland Hasselt.",
-      "✏️ Tweede alinea.",
+      "Dit is mijn laatste favoriete moment van het jaar met jou 🥰",
+      "Het was niet makkelijk om maar 12 momenten te kiezen want ieder moment met jou is geweldig 😉",
+      "Ik ben benieuwd welke momenten jij het leukst vond dit jaar!",
     ],
   },
 
