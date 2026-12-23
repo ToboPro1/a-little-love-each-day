@@ -211,7 +211,7 @@ export function LiefdesradTemplate({ inhoud }: { inhoud: Liefdesrad }) {
         disabled={draait}
         onClick={draai}
       >
-        {draait ? "Het rad draait…" : prijs ? "Draai nog eens" : "Draai het liefdesrad"}
+        {draait ? "Het rad draait…" : prijs ? "Draai nog eens" : "Draai aan het rad van cadeautjes"}
       </Button>
 
       <div role="status" aria-live="polite">
@@ -226,7 +226,7 @@ export function LiefdesradTemplate({ inhoud }: { inhoud: Liefdesrad }) {
             </Card>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">{draait ? SPANNING[stap] : "Alle vakjes zijn kleine verwenmomentjes."}</p>
+          <p className="text-sm text-muted-foreground">{draait ? SPANNING[stap] : "Alle vakjes hebben evenveel kans om gewonnen te worden."}</p>
         )}
       </div>
     </div>
