@@ -275,13 +275,15 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   levens: 3, // hoeveel fouten ze mag maken
   herinnering: {
     template: "herinnering",
-    titel: "✏️ Titel, bv. Experience Factory",
-    datum: "✏️ Datum",
-    foto: foto("dag-11"), // ✏️ zet je foto in public/fotos/dag-11.jpg
-    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    titel: "Verrassing voor jou verjaardag",
+    datum: "21 juli 2026",
+    foto: foto("dag-11"),
+    fotoBeschrijving: "Lekker eten in Zorro",
     verhaal: [
-      "✏️ Eerste alinea over jullie dag in de Experience Factory.",
-      "✏️ Tweede alinea.",
+      "Je verjaardagszoektocht was ook een van mijn favoriete momenten van dit jaar 😊",
+      "Samen vertrekken bij ons thuis en dan eindigen in Antwerpen met lekker eten bij Zorro en heel leuke spelletjes bij experience factory,",
+      "dat had je niet verwacht denk ik 😁",
+      "Hopelijk vond je het zo leuk als ik ❤️",
     ],
   },
 },
