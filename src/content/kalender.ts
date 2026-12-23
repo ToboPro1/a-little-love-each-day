@@ -388,13 +388,15 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   prijsFoto: "/fotos/piplup.png",
   herinnering: {
     template: "herinnering",
-    titel: "✏️ Titel, bv. Samen afgestudeerd",
-    datum: "✏️ Datum",
-    foto: foto("dag-17"), // ✏️ zet je foto in public/fotos/dag-17.jpg
-    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    titel: "High score met het centjes steken op Zammel kermis",
+    datum: "15 augustus 2026",
+    foto: foto("dag-17"),
+    fotoBeschrijving: "Piplup",
     verhaal: [
-      "✏️ Eerste alinea over jullie diploma's.",
-      "✏️ Tweede alinea.",
+      "Een hoogtepunt van dit jaar is de legendarische high score die we samen behaald hebben met het centjes steken!",
+      "Nog nooit slaagde ik erin om zowel de twee kaartjes van 5.000 punten als het kaartje van 10.000 punten uit de kast te halen.",
+      "Dat resulteerde samen in meer dan 90.000 punten!!! 😱😱",
+      "Als kers op de taart kochten we met die punten een piplup knuffel die mij voor altijd zal herinneren aan die geweldige dag 😁",
     ],
   },
 },
@@ -440,7 +442,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Samen toneel spelen",
     datum: "Oktober - ...",
     foto: foto("dag-21"),
-    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    fotoBeschrijving: "Romy is zwanger",
     verhaal: [
       "Ik vind het echt geweldig om samen met jou toneel te kunnen spelen ☺️",
       "Ik kijk al uit naar de voorstellingen!",
