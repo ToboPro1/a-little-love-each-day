@@ -6,10 +6,10 @@ import { OnzeReizen } from "@/components/advent/OnzeReizen";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Onze Adventskalender" },
-      { name: "description", content: "25 kleine verrassingen, speciaal voor jou." },
-      { property: "og:title", content: "Onze Adventskalender" },
-      { property: "og:description", content: "25 kleine verrassingen, speciaal voor jou." },
+      { title: "De adventkalender die je in 1 keer mag openen!" },
+      { name: "description", content: "Cadeautjes en herinneringen" },
+      { property: "og:title", content: "De adventkalender die je in 1 keer mag openen!" },
+      { property: "og:description", content: "Cadeautjes en herinneringen" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -26,9 +26,9 @@ function Index() {
       <FloatingHearts />
       <main className="relative mx-auto max-w-md px-5 pb-14 pt-10">
         <header className="mb-8 animate-fade-rise text-center">
-          <p className="font-script text-3xl text-primary">Voor {naamVanHaar}</p>
-          <h1 className="text-4xl font-semibold leading-tight">Onze Adventskalender</h1>
-          <p className="mt-3 text-muted-foreground">Elke dag een klein stukje liefde. Scan de tag van vandaag of tik op een vakje.</p>
+          <p className="font-script text-3xl text-primary">Voor Romy}</p>
+          <h1 className="text-4xl font-semibold leading-tight">De adventkalender die je in 1 keer mag openen!</h1>
+          <p className="mt-3 text-muted-foreground">Elk vakje een ander cadeautje of herinnering</p>
         </header>
         <div className="grid grid-cols-5 gap-2.5">
           {dagen.map((d, i) => {
