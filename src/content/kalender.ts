@@ -387,12 +387,12 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
 // ───────────── Dag 18 · Reese's ─────────────
   18: {
     template: "kraskaart",
-    titel: "Its !",
-    intro: "Onder dit laagje zit iets zoets.",
+    titel: "Weer een kraslotje! !",
+    intro: "Wat zou eronder zitten?",
     verrassing: {
       emoji: "🍫",
-      titel: "Nog meer Reese’s Cups",
-      beschrijving: "Want je kunt nooit genoeg pindakaas en chocolade hebben.",
+      titel: "Nog een Reese’s Cup!",
+      beschrijving: "Want je kunt er nooit genoeg hebben...",
     },
   },
   // ───────────── Dag 19 · Halloween Star Wars-cosplay ─────────────
@@ -402,7 +402,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     intro: "Tik op twee stukjes om ze te verwisselen en breng Anakin en Luke tot leven!",
     foto: foto("dag-19"),
     fotoBeschrijving: "Star Wars Padel",
-    boodschap: "Ik vond het verkleden en padellen met Halloween heel leuk met jou 🥰",
+    boodschap: "Ik vond het verkleden en padellen met Halloween heel leuk met jou 🥰 Ik ben benieuwd in wat we ons volgend jaar zullen verkleden!",
   },
 
  
@@ -412,7 +412,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     titel: "Een uitnodiging voor valentijn",
     aanhef: "Liefste Romy,",
     alineas: [
-      "Noteer 14 februari zeker in je agenda...",
+      "Noteer 14 februari en 17 maart zeker in je agenda...",
       "En zorg ervoor dat je honger hebt 😉",
     ],
     afsluiting: "Met veel kusjes",
@@ -454,7 +454,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     verhaal: [
       "Dit is mijn laatste favoriete moment van het jaar met jou ❤️ Ik hoop dat we er volgend jaar terug veel mogen beleven 🥰",
       "Het was niet makkelijk om maar 12 momenten te kiezen want ieder moment met jou is geweldig 😉",
-      "Ik ben benieuwd welke momenten jij het leukst vond dit jaar!",
+      "Ik ben benieuwd welke momenten jij het leukst vond dit jaar 😁",
     ],
   },
  // ───────────── Dag 24 · Reese's ─────────────
