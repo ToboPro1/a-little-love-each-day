@@ -275,7 +275,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   levens: 3, // hoeveel fouten ze mag maken
   herinnering: {
     template: "herinnering",
-    titel: "Verrassing voor jou verjaardag",
+    titel: "Verrassing voor jouw verjaardag",
     datum: "21 juli 2026",
     foto: foto("dag-11"),
     fotoBeschrijving: "Lekker eten in Zorro",
