@@ -448,7 +448,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
   23: {
     template: "herinnering",
     titel: "Winterland Hasselt",
-    datum: "22-12-2026",
+    datum: "22 december 2026",
     foto: foto("dag-23"),
     fotoBeschrijving: "Lekkere kaas met brood",
     verhaal: [
@@ -465,7 +465,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     cadeau: {
       emoji: "🍫",
       naam: "Reese’s Cups",
-      beschrijving: "De laatste lading. Delen mag, maar niet moet.",
+      beschrijving: "Veel plezier met je cadeautjes!.",
     },
   },
   // ───────────── Dag 25 · Gouden parelhorloge ─────────────
