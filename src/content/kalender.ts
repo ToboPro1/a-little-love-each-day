@@ -480,7 +480,7 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
     cadeau: {
       emoji: "🍫",
       naam: "Reese’s Cups",
-      beschrijving: "Veel plezier met je cadeautjes!.",
+      beschrijving: "Veel plezier met al je cadeautjes!",
     },
   },
   // ───────────── Dag 25 · Gouden parelhorloge ─────────────
