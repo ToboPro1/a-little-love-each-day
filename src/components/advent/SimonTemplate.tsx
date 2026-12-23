@@ -102,7 +102,7 @@ export function SimonTemplate({ inhoud, willekeur = Math.random }: { inhoud: Sim
       <div className="space-y-8">
         <Confetti />
         <div className="animate-pop-in space-y-2 text-center">
-          <p className="font-script text-3xl text-primary">Gewonnen!</p>
+          <p className="font-script text-3xl text-primary">Proficiat!</p>
           <p className="text-muted-foreground">Je hebt alle {rondes} rondes onthouden.</p>
         </div>
         <HerinneringTemplate inhoud={inhoud.herinnering} />
@@ -111,8 +111,8 @@ export function SimonTemplate({ inhoud, willekeur = Math.random }: { inhoud: Sim
     );
   }
 
-  const hub = fase === "start" ? "Simon" : fase === "toon" ? "Kijk goed" : fase === "jij" ? "Jouw beurt" : fase === "fout" ? "Oei!" : fase === "wacht" ? "Goed zo!" : "Helaas";
-  const status = fase === "start" ? "Druk op start wanneer je klaar bent." : fase === "toon" ? "Onthoud de volgorde…" : fase === "jij" ? `Herhaal de volgorde (${stap}/${reeks.length})` : fase === "fout" ? "Dat was fout. We proberen het nog eens." : fase === "wacht" ? "Goed zo! Volgende ronde…" : "Alle levens zijn op.";
+  const hub = fase === "start" ? "Simon says" : fase === "toon" ? "Kijk goed" : fase === "jij" ? "Jouw beurt" : fase === "fout" ? "Oei!" : fase === "wacht" ? "Goed zo!" : "Helaas";
+  const status = fase === "start" ? "Druk op start als je klaar bent." : fase === "toon" ? "Onthoud de volgorde…" : fase === "jij" ? `Herhaal de volgorde (${stap}/${reeks.length})` : fase === "fout" ? "Dat was fout. We proberen het nog eens." : fase === "wacht" ? "Goed zo! Volgende ronde…" : "Alle levens zijn op.";
 
   return (
     <div className="space-y-6 text-center">
@@ -154,7 +154,7 @@ export function SimonTemplate({ inhoud, willekeur = Math.random }: { inhoud: Sim
 
       <div className="flex items-center justify-center gap-3">
         {(fase === "start" || fase === "verloren") && (
-          <Button size="lg" className="rounded-full" onClick={begin}>{fase === "verloren" ? "Opnieuw proberen" : "Start Simon"}</Button>
+          <Button size="lg" className="rounded-full" onClick={begin}>{fase === "verloren" ? "Opnieuw proberen" : "Start"}</Button>
         )}
         <Button variant="ghost" size="icon" aria-label={geluid ? "Geluid uitzetten" : "Geluid aanzetten"} onClick={() => setGeluid((g) => !g)}>
           {geluid ? <Volume2 aria-hidden /> : <VolumeX aria-hidden />}
