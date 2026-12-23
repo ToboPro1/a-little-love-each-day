@@ -26,7 +26,7 @@ function Index() {
       <FloatingHearts />
       <main className="relative mx-auto max-w-md px-5 pb-14 pt-10">
         <header className="mb-8 animate-fade-rise text-center">
-          <p className="font-script text-3xl text-primary">Voor Romy}</p>
+          <p className="font-script text-3xl text-primary">Voor Romy</p>
           <h1 className="text-4xl font-semibold leading-tight">De adventkalender die je in 1 keer mag openen!</h1>
           <p className="mt-3 text-muted-foreground">Elk vakje een ander cadeautje of herinnering</p>
         </header>
