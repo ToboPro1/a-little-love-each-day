@@ -199,4 +199,16 @@ export type Simon = {
   herinnering: Herinnering;
 };
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn | Fotowolk | Simon;
+export type Grijpkraan = {
+  template: "grijpkraan";
+  titel: string;
+  intro: string;
+  /** Naam van de knuffel die ze moet vangen. */
+  prijsNaam?: string;
+  /** Pad naar een afbeelding van de knuffel, bv. "/fotos/piplup.png" (liefst met transparante achtergrond). Zonder afbeelding verschijnt een algemeen pinguïnknuffeltje. */
+  prijsFoto?: string;
+  /** De herinnering die verschijnt als ze de knuffel heeft gevangen. */
+  herinnering: Herinnering;
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn | Fotowolk | Simon | Grijpkraan;
