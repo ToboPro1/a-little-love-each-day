@@ -24,8 +24,8 @@ export function MemoryspelTemplate({ inhoud, onWin }: { inhoud: Memoryspel; onWi
       {!gestart ? (
         <Card className="animate-fade-rise text-center">
           <div aria-hidden className="mb-4 text-6xl">🃏</div>
-          <p className="mb-2 font-script text-3xl text-primary">Ons perfecte paar</p>
-          <p className="mb-6 text-muted-foreground">{inhoud.paren.length} paren, een heleboel liefde. Neem rustig de tijd.</p>
+          <p className="mb-2 font-script text-3xl text-primary">Memory</p>
+          <p className="mb-6 text-muted-foreground">{inhoud.paren.length} duo's die je moet samenleggen. Veel succes!</p>
           <button type="button" disabled={inhoud.paren.length === 0} onClick={start} className="rounded-full bg-gradient-primary px-6 py-3 font-bold text-primary-foreground shadow-soft active:scale-95">Start het memoryspel</button>
         </Card>
       ) : (
@@ -40,7 +40,7 @@ export function MemoryspelTemplate({ inhoud, onWin }: { inhoud: Memoryspel; onWi
               return (
                 <button key={index} type="button" aria-label={`Kaart ${index + 1}${open ? `: ${kaart.naam}${gevonden ? ", gevonden" : ""}` : ": omdraaien"}`} aria-pressed={open} disabled={open || mis || klaar} onClick={() => setSpel(s => flipMemory(s, deck, index))} className={`relative flex aspect-[4/5] min-w-0 flex-col items-center justify-center gap-2 rounded-2xl border p-2 text-center shadow-card transition duration-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary active:scale-95 ${open ? "border-primary/30 bg-card text-foreground" : "border-primary/10 bg-gradient-primary text-primary-foreground"}`}>
                   <span aria-hidden className="text-3xl">{open ? kaart.emoji : "♥"}</span>
-                  <span className="text-[11px] font-bold leading-tight">{open ? kaart.naam : "wij twee"}</span>
+                  <span className="text-[11px] font-bold leading-tight">{open ? kaart.naam : "Romy is knap"}</span>
                   {gevonden && <span aria-hidden className="absolute right-2 top-1 text-xs text-primary">✓</span>}
                 </button>
               );
@@ -48,15 +48,15 @@ export function MemoryspelTemplate({ inhoud, onWin }: { inhoud: Memoryspel; onWi
           </div>
           {mis && (
             <div className="text-center">
-              <p className="mb-3 text-sm text-muted-foreground">Nog geen paar. Onthoud deze twee kaartjes!</p>
-              <button type="button" onClick={() => setSpel(s => ({ ...s, open: [] }))} className="rounded-full bg-secondary px-5 py-3 font-bold text-secondary-foreground active:scale-95">Probeer een ander paar</button>
+              <p className="mb-3 text-sm text-muted-foreground">Dat is niet juist, onthoud waar de kaartjes liggen</p>
+              <button type="button" onClick={() => setSpel(s => ({ ...s, open: [] }))} className="rounded-full bg-secondary px-5 py-3 font-bold text-secondary-foreground active:scale-95">Probeer een ander duo</button>
             </div>
           )}
           {klaar && (
             <>
               <Confetti />
               <Card className="animate-pop-in text-center">
-                <p className="mb-2 font-script text-3xl text-primary">Wij horen bij elkaar</p>
+                <p className="mb-2 font-script text-3xl text-primary">Alles juist!</p>
                 <p role="status" className="leading-relaxed">{inhoud.beloning}</p>
               </Card>
             </>
