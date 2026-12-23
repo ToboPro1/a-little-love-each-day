@@ -268,19 +268,23 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
 
   // ───────────── Dag 11 · Experience Factory ─────────────
   11: {
-    template: "memoryspel",
-    titel: "Twee kaartjes, één herinnering",
-    intro: "✏️ Korte intro over jullie dag in de Experience Factory. Draai telkens twee kaartjes om en vind alle paren.",
-    paren: [
-      { emoji: "🎮", naam: "✏️ Onderdeel 1" },
-      { emoji: "🏆", naam: "✏️ Onderdeel 2" },
-      { emoji: "😂", naam: "✏️ Onderdeel 3" },
-      { emoji: "📸", naam: "✏️ Onderdeel 4" },
-      { emoji: "🍕", naam: "✏️ Onderdeel 5" },
-      { emoji: "❤️", naam: "✏️ Onderdeel 6" },
+  template: "simon",
+  titel: "Simon Says",
+  intro: "Speel het spelletje net zoals in experience factory 😉",
+  rondes: 8, // hoeveel rondes ze moet halen
+  levens: 3, // hoeveel fouten ze mag maken
+  herinnering: {
+    template: "herinnering",
+    titel: "✏️ Titel, bv. Experience Factory",
+    datum: "✏️ Datum",
+    foto: foto("dag-11"), // ✏️ zet je foto in public/fotos/dag-11.jpg
+    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    verhaal: [
+      "✏️ Eerste alinea over jullie dag in de Experience Factory.",
+      "✏️ Tweede alinea.",
     ],
-    beloning: "✏️ Alle paren gevonden! Schrijf hier je mooiste herinnering aan de Experience Factory.",
   },
+},
 
 // ───────────── Dag 12 · Gerepareerde koptelefoon ─────────────
   12: {
