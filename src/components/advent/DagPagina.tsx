@@ -20,13 +20,14 @@ import { JijOfIkTemplate } from "./JijOfIkTemplate";
 
 import { TijdlijnTemplate } from "./TijdlijnTemplate";
 import { FotowolkTemplate } from "./FotowolkTemplate";
+import { SimonTemplate } from "./SimonTemplate";
 import { CadeauSpelTemplate } from "./CadeauSpelTemplate";
 import { spelletjes } from "@/content/spelletjes";
 
 const LABELS: Record<DagInhoud["template"], string> = {
   herinnering: "Herinnering", cadeau: "Cadeau", spel: "Spelletje", muziek: "Muziek", brief: "Brief", kraskaart: "Kraskaart",
   liefdesrad: "Liefdesrad", fotopuzzel: "Fotopuzzel", speurtocht: "Speurtocht", vluchtherinnering: "Reisherinnering", fotoboek: "Fotoboek", adoptie: "Adoptie", memoryspel: "Memoryspel",
-  deuren: "Kies een deur", doolhof: "Doolhof", boterkaaseneieren: "Boter-kaas-en-eieren", jijofik: "Jij of ik", tijdlijn: "Tijdlijn schikken", fotowolk: "Fotowolk",
+  deuren: "Kies een deur", doolhof: "Doolhof", boterkaaseneieren: "Boter-kaas-en-eieren", jijofik: "Jij of ik", tijdlijn: "Tijdlijn schikken", fotowolk: "Fotowolk", simon: "Simon",
 };
 
 export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | undefined }) {
@@ -45,6 +46,7 @@ export function DagPagina({ dag, inhoud }: { dag: number; inhoud: DagInhoud | un
     <DayShell dag={dag} label={LABELS[inhoud.template]}>
       {inhoud.template === "herinnering" && <HerinneringTemplate inhoud={inhoud} />}
       {inhoud.template === "fotowolk" && <FotowolkTemplate inhoud={inhoud} />}
+      {inhoud.template === "simon" && <SimonTemplate inhoud={inhoud} />}
       {inhoud.template === "cadeau" && (spelletjes[dag] ? <CadeauSpelTemplate cadeau={inhoud} spel={spelletjes[dag]} /> : <CadeauTemplate inhoud={inhoud} />)}
       {inhoud.template === "spel" && <SpelTemplate inhoud={inhoud} />}
       {inhoud.template === "muziek" && <MuziekTemplate inhoud={inhoud} />}

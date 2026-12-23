@@ -187,4 +187,16 @@ export type Fotowolk = {
 /** Een spelletje dat ze moet winnen om een cadeau te openen (zie src/content/spelletjes.ts). */
 export type CadeauSpelInhoud = Spel | Memoryspel | Doolhof | Fotopuzzel | Tijdlijn;
 
-export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn | Fotowolk;
+export type Simon = {
+  template: "simon";
+  titel: string;
+  intro: string;
+  /** Hoeveel rondes ze moet halen om te winnen (standaard 8). */
+  rondes?: number;
+  /** Hoeveel fouten ze mag maken voor het spel opnieuw begint (standaard 3). */
+  levens?: number;
+  /** De herinnering die verschijnt als ze wint. */
+  herinnering: Herinnering;
+};
+
+export type DagInhoud = Herinnering | Cadeau | Spel | Muziek | Brief | Kraskaart | Liefdesrad | Fotopuzzel | Speurtocht | Vluchtherinnering | Fotoboek | Adoptie | Memoryspel | KiesDeur | Doolhof | BoterKaasEnEieren | JijOfIk | Tijdlijn | Fotowolk | Simon;
