@@ -18,15 +18,15 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
   // ───────────── Dag 2 · Kidibul ─────────────
   2: {
     template: "memoryspel",
-    titel: "Vind de paren",
-    intro: "Draai twee kaartjes om en vind alle paren. Dan mag je het cadeau openen.",
+    titel: "Speel memory en win je cadeau!",
+    intro: "Draai twee kaartjes om en vind alle paren, dan krijg je je cadeautje!",
     paren: [
       { emoji: "🍎", naam: "Appel" },
       { emoji: "🍓", naam: "Aardbei" },
-      { emoji: "🥤", naam: "Drankje" },
-      { emoji: "❤️", naam: "Wij twee" },
+      { emoji: "🍾", naam: "Champagne" },
+      { emoji: "❤️", naam: "Ik hou van jou" },
     ],
-    beloning: "Alle paren gevonden. Je hebt het verdiend!",
+    beloning: "Proficiat, je hebt gewonnen! Tobo zal nu je cadeau overhandigen...",
   },
 
   // ───────────── Dag 8 · Kidibul ─────────────
@@ -67,11 +67,11 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
    // ───────────── Dag 14 · Kidibul ─────────────
   14: {
     template: "fotopuzzel",
-    titel: "Leg de foto weer samen",
-    intro: "Tik op twee stukjes om ze te verwisselen. Maak de foto compleet om je cadeau te verdienen.",
-    foto: "/fotos/dag-12.jpg", // ✏️ zet je eigen foto in public/fotos/ met deze naam
-    fotoBeschrijving: "✏️ Beschrijf de foto",
-    boodschap: "Puzzel gelukt!",
+    titel: "Maak de foto compleet!",
+    intro: "Tik op twee stukjes om ze te verwisselen. Maak de foto compleet om je cadeau te verdienen...",
+    foto: "/fotos/dag-14.jpg",
+    fotoBeschrijving: "De mol watchparty",
+    boodschap: "Goed gedaan!",
   },
   // ───────────── Dag 22 · Kidibul ─────────────
   22: {
@@ -117,25 +117,25 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
   // ───────────── Dag 25 · Gouden parelhorloge ─────────────
   25: {
     template: "spel",
-    titel: "Hoe goed kennen we onze tijd samen?",
-    intro: "Beantwoord alle vragen juist om je cadeau te openen.",
+    titel: "Hoe goed heb je je cadeaus onthouden?",
+    intro: "Beantwoord alle vragen juist om je laatste cadeau te bemachtigen...",
     vragen: [
       {
-        vraag: "✏️ Vraag 1 over jullie tijd samen",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
-        juisteAntwoord: 0,
+        vraag: "Welk cadeau heb je NIET gekregen?",
+        opties: ["Kidibul", "Reese's cups", "Pralines"],
+        juisteAntwoord: 2,
       },
       {
-        vraag: "✏️ Vraag 2",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        vraag: "Welke herinnering zat NIET in de adventkalender??",
+        opties: ["Experience factory", "Je proclamatie", "De kermis"],
         juisteAntwoord: 1,
       },
       {
-        vraag: "✏️ Vraag 3",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        vraag: "Van wie hou je het meeste?",
+        opties: ["Je pas geadopteerde keizertamarin", "Kidibul", "Tibo"],
         juisteAntwoord: 2,
       },
     ],
-    beloning: "Alles juist! Het is tijd voor je cadeau.",
+    beloning: "Alles juist! Je krijgt nu je laatste cadeau...",
   },
 };
