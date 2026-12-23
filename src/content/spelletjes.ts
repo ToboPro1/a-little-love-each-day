@@ -76,22 +76,22 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
   // ───────────── Dag 22 · Kidibul ─────────────
   22: {
     template: "spel",
-    titel: "Hoe goed ken je me?",
+    titel: "Hoe goed ken je Theo?",
     intro: "Beantwoord alle vragen juist om je cadeau te verdienen. Je mag het zo vaak proberen als je wilt.",
     vragen: [
       {
-        vraag: "✏️ Vraag 1",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
-        juisteAntwoord: 0, // 0 = eerste optie, 1 = tweede, 2 = derde
-      },
-      {
-        vraag: "✏️ Vraag 2",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        vraag: "Wat is mijn lievelingssnack?",
+        opties: ["M&M's", "Romy Goossens", "Chocolade chips"],
         juisteAntwoord: 1,
       },
       {
-        vraag: "✏️ Vraag 3",
-        opties: ["✏️ Antwoord A", "✏️ Antwoord B", "✏️ Antwoord C"],
+        vraag: "Welke kidibulsmaak vind ik het lekkerst?",
+        opties: ["Appel", "Appel-aardbei", "Appel-kers"],
+        juisteAntwoord: 0,
+      },
+      {
+        vraag: "Hoeveel houd ik van jou?",
+        opties: ["Veel", "Heel veel", "Super mega ontzettend geweldig heel heel heel heel heel heel heel heel heel heel heel heel heel heel heel heel heel heel heel heel heel veel!!!!!!!!"],
         juisteAntwoord: 2,
       },
     ],
@@ -101,17 +101,17 @@ export const spelletjes: Partial<Record<number, CadeauSpelInhoud>> = {
   // ───────────── Dag 24 · Reese's ─────────────
   24: {
     template: "memoryspel",
-    titel: "Pindakaas en chocolade",
-    intro: "Vind alle paren om je zoete verrassing te verdienen.",
+    titel: "Je laatste cadeau",
+    intro: "Speel nog een laatste spelletje voor je cadeau",
     paren: [
       { emoji: "🍫", naam: "Chocolade" },
       { emoji: "🥜", naam: "Pindakaas" },
       { emoji: "🧡", naam: "Oranje" },
-      { emoji: "😋", naam: "Smullen" },
-      { emoji: "🤤", naam: "Watertanden" },
-      { emoji: "❤️", naam: "Samen" },
+      { emoji: "😋", naam: "Lekker" },
+      { emoji: "🤤", naam: "Romy is heet" },
+      { emoji: "❤️", naam: "Knapperd" },
     ],
-    beloning: "Alle paren gevonden!",
+    beloning: "Goed gedaan!",
   },
 
   // ───────────── Dag 25 · Gouden parelhorloge ─────────────
