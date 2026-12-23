@@ -313,6 +313,17 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
       "Proficiat! Je hebt alles juist beantwoord! ",
       "Ik vond het verrassingstripje naar Mechelen onverwacht en heel leuk. Hopelijk gaan we ooit nog terug om samen de top van de toren te beklimmen 😉",
     ],
+    herinnering: {
+    template: "herinnering",
+    titel: "✏️ Titel, bv. Samen afgestudeerd",
+    datum: "✏️ Datum",
+    foto: foto("dag-17"), // ✏️ zet je foto in public/fotos/dag-17.jpg
+    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    verhaal: [
+      "✏️ Eerste alinea over jullie diploma's.",
+      "✏️ Tweede alinea.",
+    ],
+  },
   },
   
   // ───────────── Dag 14 · Kidibul ─────────────
@@ -370,19 +381,23 @@ export const kalender: Partial<Record<number, DagInhoud>> = {
 
   // ───────────── Dag 17 · Kermis ─────────────
   17: {
-    template: "tijdlijn",
-    titel: "Piplup op de kermis",
-    intro: "✏️ Zet de vijf momenten van vroeger naar later met de pijltjes.",
-    // Zet de momenten hieronder in de ECHTE chronologische volgorde. De pagina husselt ze zelf.
-    momenten: [
-      { emoji: "📚", titel: "✏️ Moment 1", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "😅", titel: "✏️ Moment 2", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "📝", titel: "✏️ Moment 3", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "🎓", titel: "✏️ Moment 4", toelichting: "✏️ Wat gebeurde er?" },
-      { emoji: "🥂", titel: "✏️ Moment 5", toelichting: "✏️ Wat gebeurde er?" },
+  template: "grijpkraan",
+  titel: "De grijpkraan",
+  intro: "Beweeg de kraan en vang piplup",
+  prijsNaam: "Piplup",
+  prijsFoto: "/fotos/piplup.png",
+  herinnering: {
+    template: "herinnering",
+    titel: "✏️ Titel, bv. Samen afgestudeerd",
+    datum: "✏️ Datum",
+    foto: foto("dag-17"), // ✏️ zet je foto in public/fotos/dag-17.jpg
+    fotoBeschrijving: "✏️ Korte beschrijving van de foto",
+    verhaal: [
+      "✏️ Eerste alinea over jullie diploma's.",
+      "✏️ Tweede alinea.",
     ],
-    beloning: "✏️ Alles op zijn plek. Wat je haar wilt zeggen over jullie diploma's.",
   },
+},
 
 // ───────────── Dag 18 · Reese's ─────────────
   18: {
