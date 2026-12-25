@@ -8,9 +8,9 @@ export function DayShell({ dag, label, children }: { dag: number; label: string;
       <FloatingHearts />
       <main className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pb-12 pt-6">
         <header className="mb-6 flex items-center justify-between">
-     {/*     <Link to="/" className="rounded-full bg-card/80 px-4 py-2 text-sm font-semibold text-secondary-foreground shadow-card backdrop-blur-sm transition active:scale-95">
+        <Link to="/" className="rounded-full bg-card/80 px-4 py-2 text-sm font-semibold text-secondary-foreground shadow-card backdrop-blur-sm transition active:scale-95">
             ← Kalender
-         </Link> */}
+         </Link> 
         </header>
         <div className="mb-6 animate-fade-rise text-center">
           <p className="font-script text-2xl text-primary">december</p>
